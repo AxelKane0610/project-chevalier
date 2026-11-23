@@ -26,6 +26,8 @@ export default defineConfig({
                 'resources/js/hps-warehouse.js',
                 'resources/js/bbnt.js',
                 'resources/js/scrap-request.js',
+                'resources/js/test-fetch-xml.js',
+
 
 
             ],

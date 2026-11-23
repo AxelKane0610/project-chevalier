@@ -298,6 +298,7 @@ Route::middleware(['auth'])->group(function () {
 
     Route::middleware(['role:ROLE_SUPER_ADMIN'])->group(function () {
         Route::get('/test-fetch-xml', [TestFetchXml::class, 'index']);
+        Route::post('/test-fetch-xml/run', [TestFetchXml::class, 'runPythonScript'])->name('test-fetch-xml-run-python-script');
     });
 
 

@@ -5,14 +5,14 @@
         <title>CENTRA</title>
         <meta charset="utf-8">
         <link rel="icon" type="image/png" href="{{ asset('imgs/logo.png') }}">
-        @vite(['resources/js/app.js', 'resources/js/hps-warehouse.js',  'resources/css/icons/themify-icons.css', ])
+        @vite(['resources/js/app.js', 'resources/js/test-fetch-xml.js',  'resources/css/icons/themify-icons.css', ])
     </head>
 
     <body>
         <button type="button" class="js-input-required-btn" data-target="test-fetch-form"><i class="ti-plus"></i> Nhập kho</button>
     </body>
 
-    <x-common-ticket-form title="Test fetch" id="test-fetch-form" action1="/import-asset">
+    <x-common-ticket-form title="Test fetch" id="test-fetch-form" action1="/test-fetch-xml/run">
         <label>Case ID</label>
         <input type="text"
             name="hpi_caseid"
