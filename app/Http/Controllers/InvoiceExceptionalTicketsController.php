@@ -18,28 +18,71 @@ class InvoiceExceptionalTicketsController extends Controller
     //
     public function index(){ 
         if (auth()->user()->hasRole('ROLE_SUPER_ADMIN') || auth()->user()->hasRole('ROLE_INVOICE_EXCEPTIONAL_L1_APPROVER') || auth()->user()->hasRole('ROLE_INVOICE_EXCEPTIONAL_L2_APPROVER')) {
-            $tickets = Invoice_Exceptional_Tickets_Model::whereIn('status', ['1', '2', '3'])->get();
-            $tickets_waiting_approval = Invoice_Exceptional_Tickets_Model::where('status', '3')->get();
+            $pending_tickets = Invoice_Exceptional_Tickets_Model::query()->whereIn('status', ['1', '2', '3'])->paginate(10);
+            // $tickets_waiting_approval = Invoice_Exceptional_Tickets_Model::where('status', '3')->get();
             $all_tickets = Invoice_Exceptional_Tickets_Model::query()->orderByDesc('created_at')->paginate(10);
-            return view('invoice-exceptional-menu', compact('tickets', 'tickets_waiting_approval', 'all_tickets'));
+            return view('invoice-exceptional-menu', compact('pending_tickets', 'all_tickets'));
         } 
         else {
-            $tickets = Invoice_Exceptional_Tickets_Model::where('user_id', auth()->id()) //lọc ra ticket của user đó
+            $pending_tickets = Invoice_Exceptional_Tickets_Model::query()
+                ->where('user_id', auth()->id()) //lọc ra ticket của user đó
                 ->whereIn('status', ['1', '2', '3']) // lọc ra ticket đang pending
-                ->get();
+                ->paginate(10);
 
-            
-
-            $tickets_waiting_approval = Invoice_Exceptional_Tickets_Model::where('user_id', auth()->id())->whereIn('status', [ '2', '3'])
-                ->get();
+            // $tickets_waiting_approval = Invoice_Exceptional_Tickets_Model::where('user_id', auth()->id())->whereIn('status', [ '2', '3'])
+            //     ->get();
             
             $all_tickets = Invoice_Exceptional_Tickets_Model::where('user_id', auth()->id())->orderByDesc('created_at')->paginate(10);
 
-            return view('invoice-exceptional-menu', compact('tickets', 'tickets_waiting_approval', 'all_tickets'));
+            return view('invoice-exceptional-menu', compact('pending_tickets', 'all_tickets'));
 
             
         }
         
+    }
+
+    public function Filter_Pending_Tickets(Request $request){
+        if (auth()->user()->hasRole('ROLE_SUPER_ADMIN') || auth()->user()->hasRole('ROLE_INVOICE_EXCEPTIONAL_L1_APPROVER') || auth()->user()->hasRole('ROLE_INVOICE_EXCEPTIONAL_L2_APPROVER')) {
+            $query = Invoice_Exceptional_Tickets_Model::whereIn('status', ['1', '2', '3']);
+        } else {
+            $query = Invoice_Exceptional_Tickets_Model::with('user_owner')
+                ->where('user_id', auth()->id())
+                ->whereIn('status', ['1', '2', '3']);
+        }
+
+        
+        if ($request->filled('search')) {
+            $search = $request->search;
+
+            $query->where(function ($q) use ($search) {
+                $q->where('ticket_receipt', 'like', "%{$search}%")
+                    ->orWhere('invoice_number', 'like', "%{$search}%")
+                    ->orWhere('serial_number', 'like', "%{$search}%")
+                    ->orWhere('product_number', 'like', "%{$search}%");
+
+                    
+            });
+        }
+
+
+        if ($request->filled('status')) {
+            $query->where('status', $request->status);
+        }
+
+        if ($request->filled('support_type')) {
+            $query->where('support_type', $request->support_type);
+        }
+
+
+        $pending_tickets = $query
+            ->latest()
+            ->paginate(10)
+            ->withQueryString();
+
+        // AJAX Search
+        if ($request->ajax()) {
+            return view('tables.pending-invoice-exceptional-tickets-table', compact('pending_tickets'))->render();
+        }
     }
 
     public function Filter_All_Tickets(Request $request){

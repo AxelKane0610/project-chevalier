@@ -3,19 +3,19 @@
 </div>
 
 
-<table id="all-training-courses-table" class="common-table mh-100" width="100%" >
-    <thead>
+<table id="all-training-courses-table" class="table table-bordered table-responsive table-hover align-middle caption-top" width="100%" >
+    <thead class="table-light text-center col-small">
         <tr>
-            <th width="10%">Training No</th>
-            <th width="20%">Course ID</th>
-            <th width="20%">Course Name</th>
-            <th width="20%">Start Date</th>
-            <th width="20%">End Date</th>
+            <th class="col-small">Training No</th>
+            <th class="col-medium">Course ID</th>
+            <th class="col-medium">Course Name</th>
+            <th class="col-medium">Start Date</th>
+            <th class="col-medium">End Date</th>
 
         </tr>
     </thead>
 
-    <tbody>
+    <tbody class="text-center">
         @foreach($all_training_courses as $training_course)
             <tr>
                 

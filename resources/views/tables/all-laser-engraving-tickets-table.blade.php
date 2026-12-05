@@ -2,17 +2,19 @@
     {{ $all_tickets->withQueryString()->links('pagination::bootstrap-5') }}
 </div>
 
-<table id="all-laser-engraving-tickets-table" class="common-table" width="100%" >
-    <thead>
-        <th width="5%"></th>
-        <th width="14%">Receipt</th>
-        <th width="20%">Info Base</th>
-        <th width="39%">Description</th>
-        <th width="11%">Priority</th>
-        <th width="11%">Status</th>
+<table id="all-laser-engraving-tickets-table" class="table table-bordered table-responsive table-hover align-middle caption-top" width="100%" >
+    <thead class="table-light text-center col-small">
+        <tr>
+            <th width="5%"></th>
+            <th width="14%">Receipt</th>
+            <th width="20%">Info Base</th>
+            <th width="39%">Description</th>
+            <th width="11%">Priority</th>
+            <th width="11%">Status</th>
+        </tr>
     </thead>
 
-    <tbody>
+    <tbody class="text-center">
         @foreach ($all_tickets as $ticket)
             
                 <tr>

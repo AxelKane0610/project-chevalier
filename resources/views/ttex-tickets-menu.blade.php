@@ -8,7 +8,7 @@
         
     </head>
 
-    <body class="d-flex flex-column min-vh-100">
+    <body>
 
         
 
@@ -39,11 +39,39 @@
                 
             </x-common-header>
 
+            <div class="bg-white rounded shadow-sm ticket-table m-3 p-3 always-visible" id="ttex-tickets-booked-today-container">
+                            
+                <div class="common-table-filter">
+                    <div class="filter-group">
+                        <h2>Tickets điều tin hôm nay</h2>
+                        <div class="search-box">
+                            <i class="ti-search"></i>
+                            <input class="ajax-search" type="text" placeholder="Search Receipt, Bill, Người gửi & người nhận" id="search-ttex-tickets-booked-today-table">
+                        </div>
+                        <div class="text-gray-500 fs-7 me-2">Part Status:</div>
+                        <select id="ttex-tickets-booked-today-part-status-filter" class="ajax-filter" name="part_status">
+                            <option value="">All</option>
+                            <option value="1">Good part</option>
+                            <option value="2">Def part</option>
+                            <option value="3">Good part - Unused</option>
+                            
+                        </select>
+                    </div>
+                </div>
+
+                <div id="ttex-tickets-booked-today-table-container">
+                    
+                    @include('tables.ttex-tickets-booked-today')
+                </div>
+                
+
+            </div>
+
             
                 
-            <div class="container-fluid flex-grow-1" style="zoom: 0.8;">
-                <div class="row p-3 overflow-hidden align-items-center h-100" >
-                    <div class="col-2 d-flex flex-column align-items-center justify-content-center gap-3 my-3 " >
+            <div class="container-fluid p-5 " style="flex: 1; height: calc(100vh - 10vh); overflow: hidden;">
+                <div class="row" style="height: 100%; flex-wrap: nowrap; align-items: center">
+                    <div class="col-2 d-flex justify-content-center align-items-center flex-column gap-3">
                         <button type="button" class="js-input-required-btn" data-target="create-ttex-ticket-form"><i class="ti-plus"></i> Create Ticket</button>
                         
 
@@ -60,13 +88,13 @@
                             <i class="ti-timer"></i> 
                             Show Pending Def Part Tickets
                         </button>
-                        <button class="btn btn-primary table-btn w-100 position-relative" id="show-ttex-tickets-booked-today-btn" data-target = "ttex-tickets-booked-today-container">
+                        {{-- <button class="btn btn-primary table-btn w-100 position-relative" id="show-ttex-tickets-booked-today-btn" data-target = "ttex-tickets-booked-today-container">
                             <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
                                 {{$tickets_booked_today->total()}}
                             </span>
                             <i class="ti-check"></i> 
                             Show Tickets Booked Today
-                        </button>
+                        </button> --}}
                         <button class="btn btn-primary table-btn w-100 position-relative" id="show-all-ttex-tickets-btn" data-target = "all-ttex-tickets-container">
                             <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
                                 {{$tickets->total()}}
@@ -79,40 +107,13 @@
                     
 
                     <div class="col-10 d-flex  flex-column gap-3 my-4 overflow-y-auto h-100" >
-                        <div class="bg-white p-3 rounded shadow-sm ticket-table always-visible d-flex flex-column" id="ttex-tickets-booked-today-container">
-                            
-                            <div class="common-table-filter">
-                                <div class="filter-group">
-                                    <h2>Tickets đã book trong hôm nay</h2>
-                                    <div class="search-box">
-                                        <i class="ti-search"></i>
-                                        <input class="ajax-search" type="text" placeholder="Search Receipt, Bill, Người gửi & người nhận" id="search-ttex-tickets-booked-today-table">
-                                    </div>
-                                    <div class="text-gray-500 fs-7 me-2">Part Status:</div>
-                                    <select id="ttex-tickets-booked-today-part-status-filter" class="ajax-filter" name="part_status">
-                                        <option value="">All</option>
-                                        <option value="1">Good part</option>
-                                        <option value="2">Def part</option>
-                                        <option value="3">Good part - Unused</option>
-                                        
-                                    </select>
-                                </div>
-                            </div>
-
-                            <div id="ttex-tickets-booked-today-table-container">
-                                
-                                @include('tables.ttex-tickets-booked-today')
-                            </div>
-                            
-
-                        </div>
+                        
 
                         
-                        <div class="bg-white p-3 rounded shadow-sm ticket-table" style="overflow-y: scroll; height: 400px;" id="pending-good-part-ttex-tickets-container">
+                        <div class="bg-white p-3 rounded shadow-sm ticket-table" style="overflow-y: scroll; height: auto; max-height: 100%" id="pending-good-part-ttex-tickets-container">
                             <h2>Pending Good Part Tickets</h2>
-                            <div class="common-table-container">
-                            <table id="pending-ttex-tickets-table" class="common-table" width="100%" style="height: 400px;">
-                                <thead>
+                            <table id="pending-ttex-tickets-table" class="table table-bordered table-responsive table-hover align-middle caption-top" width="100%" style="height: 400px;">
+                                <thead class="table-light text-center col-small">
                                     <th width="5%"></th>
                                     <th width="10%">Shipment Type</th>
                                     <th width="20%">Người gửi</th>
@@ -123,7 +124,7 @@
 
                                 </thead>
                             
-                                <tbody>
+                                <tbody class="text-center">
                                     @foreach ($tickets_good_part_pending as $ticket)
                                         
                                             <tr>
@@ -155,7 +156,7 @@
                                 </tbody>
 
                             </table>
-                            </div>
+                            
 
                         </div>
 

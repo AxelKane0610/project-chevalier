@@ -10,155 +10,159 @@
 
     <body>
 
-        <div id="software-tickets-menu">
+        
 
-            <x-common-header title="Invoice Exceptional">
-                <li>
-                    <a href="{{ url('/main-menu') }}" class="button">
-                        <button><i class="ti-home"></i>
-                        Home
+        <x-common-header title="Invoice Exceptional">
+            <li>
+                <a href="{{ url('/main-menu') }}" class="button">
+                    <button><i class="ti-home"></i>
+                    Home
+                    </button>
+                </a>
+            </li>
+            <li>
+                <div class="search-container">
+                    <form action="">
+                        <button type="button" id="btn-toggle-search" class="nav-btn search-btn">
+                            <i class="ti-search"></i> Search
                         </button>
-                    </a>
-                </li>
-                <li>
-                    <div class="search-container">
-                        <form action="">
-                            <button type="button" id="btn-toggle-search" class="nav-btn search-btn">
-                                <i class="ti-search"></i> Search
-                            </button>
 
-                            <div id="search-dropdown" class="search-dropdown-box hidden">
-                                <div class="search-input-group">
-                                    
-                                    @livewire('quick-search-dropdown')
-                                </div>
+                        <div id="search-dropdown" class="search-dropdown-box hidden">
+                            <div class="search-input-group">
+                                
+                                @livewire('quick-search-dropdown')
                             </div>
-                        </form>
-                    </div>
-                    
-                </li>
+                        </div>
+                    </form>
+                </div>
                 
-            </x-common-header>
+            </li>
+            
+        </x-common-header>
 
-            <div class="d-flex flex-grow-1 overflow-hidden vh-100">
-                <div class="container-fluid my-5 flex-grow-1">
-                    <div class="row flex-grow-1 h-100">
-                        <div class="col-2 d-flex justify-content-center align-items-center flex-column gap-3">
-                            <button type="button" class="js-input-required-btn" id="create-invoice-exceptional-ticket-btn" data-target="create-invoice-exceptional-ticket-form"><i class="ti-plus"></i> Create Ticket</button>
-                            
-                            <button class="btn btn-primary table-btn w-100 position-relative" id="show-pending-invoice-exceptional-tickets-btn" data-target = "pending-invoice-exceptional-tickets-container">
-                                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
-                                    {{$tickets->count()}}
-                                </span>
-                                <i class="ti-timer"></i> 
-                                Show Pending Tickets
-                            </button>
-                            <button class="btn btn-primary table-btn w-100 position-relative" id="show-all-invoice-exceptional-tickets-btn" data-target = "all-invoice-exceptional-tickets-container">
-                                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
-                                    {{$all_tickets->total()}}
-                                </span>
-                                <i class="ti-check"></i> 
-                                Show All Tickets
-                            </button>
+            
+        <div class="container-fluid p-5 " style="flex: 1; height: calc(100vh - 10vh); overflow: hidden;">
+            <div class="row" style="height: 100%; flex-wrap: nowrap; align-items: center">
+                <div class="col-2 d-flex justify-content-center align-items-center flex-column gap-3">
+                    <button type="button" class="js-input-required-btn" id="create-invoice-exceptional-ticket-btn" data-target="create-invoice-exceptional-ticket-form"><i class="ti-plus"></i> Create Ticket</button>
+                    
+                    <button class="btn btn-primary table-btn w-100 position-relative" id="show-pending-invoice-exceptional-tickets-btn" data-target = "pending-invoice-exceptional-tickets-container">
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                            {{$pending_tickets->count()}}
+                        </span>
+                        <i class="ti-timer"></i> 
+                        Show Pending Tickets
+                    </button>
+                    <button class="btn btn-primary table-btn w-100 position-relative" id="show-all-invoice-exceptional-tickets-btn" data-target = "all-invoice-exceptional-tickets-container">
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                            {{$all_tickets->total()}}
+                        </span>
+                        <i class="ti-check"></i> 
+                        Show All Tickets
+                    </button>
 
-                        </div>
+                </div>
 
-                        <div class="col-10 h-100 overflow-auto">
-                            <div class="bg-white p-3 rounded shadow-sm ticket-table" id="pending-invoice-exceptional-tickets-container">
+                <div class="col-10 h-100 overflow-auto">
+                    <div class="bg-white p-3 rounded shadow-sm ticket-table" id="pending-invoice-exceptional-tickets-container">
+                        <div class="common-table-filter">
+                            <div class="filter-group">
                                 <h2>Pending Tickets</h2>
-
-                                <table class="common-table pending-invoice-exceptional-tickets-table" width="100%" >
-                                    <thead>
-                                        <th width="5%"></th>
-                                        <th width="14%">Receipt</th>
-                                        <th width="20%">Support Type</th>
-                                        <th width="39%">Issue Description</th>
-                                        <th width="11%">Product Model</th>
-                                        <th width="11%">Status</th>
-                                    </thead>
-                                
-                                    <tbody>
-                                        @foreach ($tickets as $ticket)
-                                            
-                                            <tr>
-                                                <td>
-                                                    <a href="/invoice-exceptional-menu-details/{{ $ticket->id }}">
-                                                        <button><i class="ti-arrow-right" ></i></button>
-                                                    </a>
-                                                </td>
-                                                <td>{{ $ticket->ticket_receipt }}</td>
-                                                <td>
-                                                    
-                                                    <span class="badge rounded-pill bg-{{ $ticket->support_type_data['color'] ?? 'primary' }} px-3 py-2">
-                                                        {{ $ticket->support_type_data['text'] }}
-                                                    </span>
-                                                </td>
-                                                <td>{{ $ticket->description }}</td>
-                                                <td>{{ $ticket->product_model }}</td>
-                                                <td>
-                                                    <span class="badge rounded-pill bg-{{ $ticket->status_data['color'] ?? 'primary' }} px-3 py-2">
-                                                        {{ $ticket->status_data['text'] }}
-                                                    </span>
-                                                </td>
-                                            </tr>
-                                                
-                                        @endforeach
-                                    </tbody>
-                                </table>
+                                <div class="search-box">
+                                    <i class="ti-search"></i>
+                                    <input class="ajax-search" type="text" placeholder="Search Receipt, số Invoice, SN & PN" id="search-invoice-exceptional-receipt-input">
+                                </div>
                             </div>
 
-                            <div class="bg-white p-3 rounded shadow-sm ticket-table d-none" id="all-invoice-exceptional-tickets-container">
-                                
-                                <div class="common-table-filter">
-                                    <div class="filter-group">
-                                        <h2>All Tickets</h2>
-                                        <div class="search-box">
-                                            <i class="ti-search"></i>
-                                            <input class="ajax-search" type="text" placeholder="Search Receipt, số Invoice, SN & PN" id="search-invoice-exceptional-receipt-input">
-                                        </div>
-                                    </div>
-
-                                    <div class="filter-group">
-                                        <div class="text-gray-500 fs-7 me-2">Support Type</div>
-                                        <select class="ajax-filter" name="support_type">
-                                            <option value="">All</option>
-                                            <option value="1">Hóa đơn xuất sau (1 máy)</option>
-                                            <option value="2">Hóa đơn xuất sau (Nhiều máy)</option>
-                                            <option value="3">Kích hoạt bảo hành (1 máy)</option>
-                                            <option value="4">Kích hoạt bảo hành (Nhiều máy)</option>
+                            <div class="filter-group">
+                                <div class="text-gray-500 fs-7 me-2">Support Type</div>
+                                <select class="ajax-filter" name="support_type">
+                                    <option value="">All</option>
+                                    <option value="1">Hóa đơn xuất sau (1 máy)</option>
+                                    <option value="2">Hóa đơn xuất sau (Nhiều máy)</option>
+                                    <option value="3">Kích hoạt bảo hành (1 máy)</option>
+                                    <option value="4">Kích hoạt bảo hành (Nhiều máy)</option>
 
 
-                                            
-                                        </select>
-                                    </div>
+                                    
+                                </select>
+                            </div>
 
-                                    <div class="filter-group">
-                                        <div class="text-gray-500 fs-7 me-2">Ticket Status</div>
-                                        <select class="ajax-filter" name="status">
-                                            <option value="">All</option>
-                                            <option value="1">Open</option>
-                                            <option value="2">Waiting approve invoice</option>
-                                            <option value="3">Waiting re-activate warranty</option>
-                                            <option value="4">Completed</option>
-                                            <option value="5">Rejected</option>
+                            <div class="filter-group">
+                                <div class="text-gray-500 fs-7 me-2">Ticket Status</div>
+                                <select class="ajax-filter" name="status">
+                                    <option value="">All</option>
+                                    <option value="1">Open</option>
+                                    <option value="2">Waiting approve invoice</option>
+                                    <option value="3">Waiting re-activate warranty</option>
 
-                                            
-                                        </select>
-                                    </div>
-
-                                </div>
-
-                                <div id="all-invoice-exception-tickets-table-container">
-                                    @include('tables.all-invoice-exceptional-tickets-table')
-                                </div>
-
-                                
+                                    
+                                </select>
                             </div>
 
                         </div>
+
+                        <div id="pending-invoice-exception-tickets-table-container">
+                            @include('tables.pending-invoice-exceptional-tickets-table')
+                        </div>
+
+                        
+
+                        
                     </div>
+
+                    <div class="bg-white p-3 rounded shadow-sm ticket-table d-none" id="all-invoice-exceptional-tickets-container">
+                        
+                        <div class="common-table-filter">
+                            <div class="filter-group">
+                                <h2>All Tickets</h2>
+                                <div class="search-box">
+                                    <i class="ti-search"></i>
+                                    <input class="ajax-search" type="text" placeholder="Search Receipt, số Invoice, SN & PN" id="search-invoice-exceptional-receipt-input">
+                                </div>
+                            </div>
+
+                            <div class="filter-group">
+                                <div class="text-gray-500 fs-7 me-2">Support Type</div>
+                                <select class="ajax-filter" name="support_type">
+                                    <option value="">All</option>
+                                    <option value="1">Hóa đơn xuất sau (1 máy)</option>
+                                    <option value="2">Hóa đơn xuất sau (Nhiều máy)</option>
+                                    <option value="3">Kích hoạt bảo hành (1 máy)</option>
+                                    <option value="4">Kích hoạt bảo hành (Nhiều máy)</option>
+
+
+                                    
+                                </select>
+                            </div>
+
+                            <div class="filter-group">
+                                <div class="text-gray-500 fs-7 me-2">Ticket Status</div>
+                                <select class="ajax-filter" name="status">
+                                    <option value="">All</option>
+                                    <option value="1">Open</option>
+                                    <option value="2">Waiting approve invoice</option>
+                                    <option value="3">Waiting re-activate warranty</option>
+                                    <option value="4">Completed</option>
+                                    <option value="5">Rejected</option>
+
+                                    
+                                </select>
+                            </div>
+
+                        </div>
+
+                        <div id="all-invoice-exception-tickets-table-container">
+                            @include('tables.all-invoice-exceptional-tickets-table')
+                        </div>
+
+                        
+                    </div>
+
                 </div>
             </div>
+        </div>
+            
 
             
 

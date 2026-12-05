@@ -2,8 +2,8 @@
     {{ $all_tickets->withQueryString()->links('pagination::bootstrap-5') }}
 </div>
 
-<table id="all-bbnt-tickets-table" class="common-table" width="100%" >
-    <thead>
+<table id="all-bbnt-tickets-table" class="table table-bordered table-responsive table-hover align-middle caption-top" width="100%" >
+    <thead class="table-light text-center col-small">
         <th width="5%"></th>
         <th width="15%">Title</th>
         <th width="15%">User Owner</th>
@@ -13,7 +13,7 @@
 
     </thead>
 
-    <tbody>
+    <tbody class="text-center">
         @foreach ($all_tickets as $ticket)
             <tr>
                 <td>

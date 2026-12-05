@@ -2,8 +2,8 @@
     {{ $all_your_training_tickets->withQueryString()->links('pagination::bootstrap-5') }}
 </div>
 
-<table id="all-training-tickets-table" class="common-table mh-100" width="100%" >
-    <thead>
+<table id="all-training-tickets-table" class="table table-bordered table-responsive table-hover align-middle caption-top" width="100%" >
+    <thead class="table-light text-center col-small">
         <tr>
             <th width="5%"></th>
             <th width="10%">User Owner</th>
@@ -15,7 +15,7 @@
         </tr>
     </thead>
 
-    <tbody>
+    <tbody class="text-center">
 
         @foreach($all_your_training_tickets as $ticket)
             <tr>

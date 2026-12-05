@@ -37,117 +37,117 @@
             </li>
         </x-common-header>
 
-        <div class="d-flex flex-grow-1 overflow-hidden vh-100">
-            <div class="container-fluid my-5 flex-grow-1">
-                <div class="row flex-grow-1 h-100">
-                    <div class="col-2 d-flex justify-content-center align-items-center flex-column gap-3">
-                        <button type="button" class="js-input-required-btn" data-target="create-loan-unit-part-ticket"><i class="ti-plus"></i> Create Ticket</button>
+        
+        <div class="container-fluid p-5 " style="flex: 1; height: calc(100vh - 10vh); overflow: hidden;">
+            <div class="row" style="height: 100%; flex-wrap: nowrap; align-items: center">
+                <div class="col-2 d-flex justify-content-center align-items-center flex-column gap-3">
+                    <button type="button" class="js-input-required-btn" data-target="create-loan-unit-part-ticket"><i class="ti-plus"></i> Create Ticket</button>
+                    
+
+                    <button class="btn btn-primary table-btn w-100 position-relative" id="show-pending-loan-unit-part-tickets-btn" data-target = "pending-loan-unit-part-tickets-container">
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                            {{$tickets->total()}}
+                        </span>
+                        <i class="ti-timer"></i> 
+                        Show Pending Loan Unit Part Tickets
+                    </button>
+                    <button class="btn btn-primary table-btn w-100 position-relative" id="show-all-loan-unit-part-tickets-btn" data-target = "all-loan-unit-part-tickets-container">
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                            {{$all_tickets->total()}}
+                        </span>
+                        <i class="ti-list-ol"></i> 
+                        Show All Tickets
+                    </button>
+                </div>
+
+
+
+                <div class="col-10 h-100 overflow-auto">
+                    <div class="bg-white p-3 rounded shadow-sm ticket-table" id="pending-loan-unit-part-tickets-container">
                         
-
-                        <button class="btn btn-primary table-btn w-100 position-relative" id="show-pending-loan-unit-part-tickets-btn" data-target = "pending-loan-unit-part-tickets-container">
-                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
-                                {{$tickets->total()}}
-                            </span>
-                            <i class="ti-timer"></i> 
-                            Show Pending Loan Unit Part Tickets
-                        </button>
-                        <button class="btn btn-primary table-btn w-100 position-relative" id="show-all-loan-unit-part-tickets-btn" data-target = "all-loan-unit-part-tickets-container">
-                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
-                                {{$all_tickets->total()}}
-                            </span>
-                            <i class="ti-list-ol"></i> 
-                            Show All Tickets
-                        </button>
-                    </div>
-
-
-
-                    <div class="col-10 h-100 overflow-auto">
-                        <div class="bg-white p-3 rounded shadow-sm ticket-table" id="pending-loan-unit-part-tickets-container">
-                            
-                            <div class="common-table-filter">
-                                <div class="filter-group">
-                                    <h2>Pending Tickets</h2>
-                                    <div class="search-box">
-                                        <i class="ti-search"></i>
-                                        <input type="text" placeholder="Search Receipt" id="search-pending-loan-unit-part-tickets" class="ajax-search">
-                                    </div>
+                        <div class="common-table-filter">
+                            <div class="filter-group">
+                                <h2>Pending Tickets</h2>
+                                <div class="search-box">
+                                    <i class="ti-search"></i>
+                                    <input type="text" placeholder="Search Receipt" id="search-pending-loan-unit-part-tickets" class="ajax-search">
                                 </div>
+                            </div>
 
-                                <div class="filter-group">
-                                    <div class="text-gray-500 fs-7 me-2">Status</div>
-                                    <select class="ajax-filter" name="status" id="all-loan-unit-part-tickets-status-filter">
+                            <div class="filter-group">
+                                <div class="text-gray-500 fs-7 me-2">Status</div>
+                                <select class="ajax-filter" name="status" id="all-loan-unit-part-tickets-status-filter">
 
-                                        <option value="">All</option>
-                                        <option value="1">Open</option>
-                                        <option value="2">In progress</option>
-                                        <option value="5">Checking</option>
+                                    <option value="">All</option>
+                                    <option value="1">Open</option>
+                                    <option value="2">In progress</option>
+                                    <option value="5">Checking</option>
+                                
                                     
-                                        
-                                    </select>
-
-                                    
-                                </div>
-
-                                <div class="filter-group">
-                                    <div class="text-gray-500 fs-7 me-2">Original</div>
-                                    <select class="ajax-filter" name="original" id="all-loan-unit-part-tickets-original-filter">
-                                        <option value="">All</option>
-                                        <option value="1">Crown</option>
-                                        <option value="2">Spectre</option>
-                                        <option value="3">T1 (FPT, DGW, Elite)</option>
-                                        <!-- Thêm các lựa chọn khác tùy theo dữ liệu thực tế của bạn -->
-                                    </select>
-                                </div>
+                                </select>
 
                                 
-
                             </div>
 
-
-                            <div id="pending-loan-unit-part-tickets-table-container">
-                                @include('tables.pending-loan-unit-part-tickets-table')
+                            <div class="filter-group">
+                                <div class="text-gray-500 fs-7 me-2">Original</div>
+                                <select class="ajax-filter" name="original" id="all-loan-unit-part-tickets-original-filter">
+                                    <option value="">All</option>
+                                    <option value="1">Crown</option>
+                                    <option value="2">Spectre</option>
+                                    <option value="3">T1 (FPT, DGW, Elite)</option>
+                                    <!-- Thêm các lựa chọn khác tùy theo dữ liệu thực tế của bạn -->
+                                </select>
                             </div>
+
+                            
+
                         </div>
 
 
-
-                        <div class="bg-white p-3 rounded shadow-sm ticket-table d-none" id="all-loan-unit-part-tickets-container">
-                            
-                            <div class="common-table-filter">
-                                <div class="filter-group">
-                                    <h2>All Tickets</h2>
-                                    <div class="search-box">
-                                        <i class="ti-search"></i>
-                                        <input type="text" placeholder="Search Receipt" id="search-loan-unit-part-all-tickets" class="ajax-search">
-                                    </div>
-                                </div>
-
-                                <div class="filter-group">
-                                    <div class="text-gray-500 fs-7 me-2">Status</div>
-                                    <select class="ajax-filter" name="status" id="all-loan-unit-part-tickets-status-filter">
-
-                                        <option value="">All</option>
-                                        <option value="1">Open</option>
-                                        <option value="2">In progress</option>
-                                        <option value="3">Completed</option>
-                                        <option value="4">Canceled</option>
-                                        <option value="5">Checking</option>
-                                        
-                                    </select>
-                                </div>
-
-                            </div>
-                            
-                            <div id="all-loan-unit-part-tickets-table-container">
-                                @include('tables.all-loan-unit-part-tickets-table')
-                            </div>
+                        <div id="pending-loan-unit-part-tickets-table-container">
+                            @include('tables.pending-loan-unit-part-tickets-table')
                         </div>
-
                     </div>
+
+
+
+                    <div class="bg-white p-3 rounded shadow-sm ticket-table d-none" id="all-loan-unit-part-tickets-container">
+                        
+                        <div class="common-table-filter">
+                            <div class="filter-group">
+                                <h2>All Tickets</h2>
+                                <div class="search-box">
+                                    <i class="ti-search"></i>
+                                    <input type="text" placeholder="Search Receipt" id="search-loan-unit-part-all-tickets" class="ajax-search">
+                                </div>
+                            </div>
+
+                            <div class="filter-group">
+                                <div class="text-gray-500 fs-7 me-2">Status</div>
+                                <select class="ajax-filter" name="status" id="all-loan-unit-part-tickets-status-filter">
+
+                                    <option value="">All</option>
+                                    <option value="1">Open</option>
+                                    <option value="2">In progress</option>
+                                    <option value="3">Completed</option>
+                                    <option value="4">Canceled</option>
+                                    <option value="5">Checking</option>
+                                    
+                                </select>
+                            </div>
+
+                        </div>
+                        
+                        <div id="all-loan-unit-part-tickets-table-container">
+                            @include('tables.all-loan-unit-part-tickets-table')
+                        </div>
+                    </div>
+
                 </div>
             </div>
         </div>
+        
 
 
         <x-common-ticket-form title="Mượn máy & part form" action1="/create-loan-unit-part-ticket" id="create-loan-unit-part-ticket">

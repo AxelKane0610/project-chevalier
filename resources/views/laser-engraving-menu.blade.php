@@ -67,8 +67,8 @@
 
                         <h2>Pending Tickets</h2>
 
-                        <table id="pending-laser-engraving-tickets-table" class="common-table" width="100%" >
-                            <thead>
+                        <table id="pending-laser-engraving-tickets-table" class="table table-bordered table-responsive table-hover align-middle caption-top" width="100%" >
+                            <thead class="table-light text-center col-small">
                                 <tr>
                                     <th width="5%"></th>
                                     <th width="14%">Receipt</th>
@@ -80,7 +80,7 @@
                                 </tr>
                             </thead>
                         
-                            <tbody>
+                            <tbody class="text-center">
                                 @foreach ($tickets as $ticket)
                                     
                                         <tr>

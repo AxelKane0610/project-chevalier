@@ -4,8 +4,8 @@
 </div>
 
 <div class="common-table-container">
-    <table id="pending-ttex-tickets-table" class="common-table mh-100" width="100%" >
-        <thead>
+    <table id="pending-ttex-tickets-table" class="table table-bordered table-responsive table-hover align-middle caption-top" width="100%" >
+        <thead class="table-light text-center col-small">
             <tr>
                 <th width="5%"></th>
                 <th width="10%">Shipment Type</th>
@@ -19,7 +19,7 @@
             </tr>
         </thead>
 
-        <tbody>
+        <tbody class="text-center">
             
 
             @foreach($tickets_def_part_pending as $date => $group)

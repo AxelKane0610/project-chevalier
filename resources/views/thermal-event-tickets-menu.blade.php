@@ -40,54 +40,91 @@
                 
             </x-common-header>
 
-            <div class="d-flex flex-grow-1 overflow-hidden vh-100">
-                <div class="container-fluid my-5 flex-grow-1">
-                    <div class="row flex-grow-1 h-100">
-                        <div class="col-2 d-flex justify-content-center align-items-center flex-column gap-3">
-                            <button type="button" class="js-input-required-btn" data-target="create-thermal-event-ticket-form"><i class="ti-plus"></i> Create Ticket</button>
+            
+            <div class="container-fluid p-5 " style="flex: 1; height: calc(100vh - 10vh); overflow: hidden;">
+                <div class="row" style="height: 100%; flex-wrap: nowrap; align-items: center">
+                    <div class="col-2 d-flex justify-content-center align-items-center flex-column gap-3">
+                        <button type="button" class="js-input-required-btn" data-target="create-thermal-event-ticket-form"><i class="ti-plus"></i> Create Ticket</button>
+                        
+
+                        <button class="btn btn-primary table-btn w-100 position-relative" id="show-pending-thermal-event-tickets-btn" data-target = "pending-thermal-event-tickets-container">
+                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                                {{$tickets->count()}}
+                            </span>
+                            <i class="ti-timer"></i> 
+                            Show Pending Tickets
+                        </button>
+                        <button class="btn btn-primary table-btn w-100 position-relative" id="show-pending-approval-thermal-event-tickets-btn" data-target = "pending-approval-thermal-event-tickets-container">
+                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                                {{$tickets_waiting_approval->count()}}
+                            </span>
+                            <i class="ti-check"></i> 
+                            Show Waiting Approval Tickets
+                        </button>
+                        <button class="btn btn-primary table-btn w-100 position-relative" id="show-all-thermal-event-tickets-btn" data-target = "all-thermal-event-tickets-container">
+                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                                {{$all_tickets->total()}}
+                            </span>
+                            <i class="ti-list-ol"></i> 
+                            Show All Tickets
+                        </button>
+
+                    </div>
+
+                    <div class="col-10 h-100 overflow-auto">
+                        <div class="bg-white p-3 rounded shadow-sm ticket-table" id="pending-thermal-event-tickets-container">
+                            <h2>Pending Tickets</h2>
+                            <table id="pending-thermal-event-tickets-table" class="table table-bordered table-responsive table-hover align-middle caption-top" width="100%" >
+                                <thead class="table-light text-center col-small">
+                                    <tr>
+                                        <th width="5%"></th>
+                                        <th width="14%">Receipt</th>
+                                        <th width="15%">User Owner</th>
+                                        <th width="39%">Issue Description</th>
+                                        <th width="11%">Status</th>
+                                    </tr>
+                                </thead>
                             
+                                <tbody class="text-center">
+                                    @foreach ($tickets as $ticket)
+                                        
+                                        <tr>
+                                            <td>
+                                                <a href="/thermal-event-tickets-menu-details/{{ $ticket->id }}">
+                                                    <button><i class="ti-arrow-right" ></i></button>
+                                                </a>
+                                            </td>
+                                            <td>{{ $ticket->ticket_receipt }}</td>
+                                            <td>{{ $ticket->user_owner->fullname ?? 'N/A' }}</td>
+                                            <td>{{ $ticket->description }}</td>
+                                            
+                                            <td>
+                                                <span class="badge rounded-pill bg-{{ $ticket->status_data['color'] ?? 'primary' }} px-3 py-2">
+                                                    {{ $ticket->status_data['text'] }}
+                                                </span>
+                                            </td>
+                                        </tr>
+                                            
+                                    @endforeach
+                                </tbody>
 
-                            <button class="btn btn-primary table-btn w-100 position-relative" id="show-pending-thermal-event-tickets-btn" data-target = "pending-thermal-event-tickets-container">
-                                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
-                                    {{$tickets->count()}}
-                                </span>
-                                <i class="ti-timer"></i> 
-                                Show Pending Tickets
-                            </button>
-                            <button class="btn btn-primary table-btn w-100 position-relative" id="show-pending-approval-thermal-event-tickets-btn" data-target = "pending-approval-thermal-event-tickets-container">
-                                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
-                                    {{$tickets_waiting_approval->count()}}
-                                </span>
-                                <i class="ti-check"></i> 
-                                Show Waiting Approval Tickets
-                            </button>
-                            <button class="btn btn-primary table-btn w-100 position-relative" id="show-all-thermal-event-tickets-btn" data-target = "all-thermal-event-tickets-container">
-                                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
-                                    {{$all_tickets->total()}}
-                                </span>
-                                <i class="ti-list-ol"></i> 
-                                Show All Tickets
-                            </button>
-
+                            </table>
                         </div>
 
-                        <div class="col-10 h-100 overflow-auto">
-                            <div class="bg-white p-3 rounded shadow-sm ticket-table" id="pending-thermal-event-tickets-container">
-                                <h2>Pending Tickets</h2>
-                                <table id="pending-thermal-event-tickets-table" class="common-table" width="100%" >
-                                    <thead>
-                                        <tr>
-                                            <th width="5%"></th>
-                                            <th width="14%">Receipt</th>
-                                            <th width="15%">User Owner</th>
-                                            <th width="39%">Issue Description</th>
-                                            <th width="11%">Status</th>
-                                        </tr>
-                                    </thead>
-                                
-                                    <tbody>
-                                        @foreach ($tickets as $ticket)
-                                            
+                        <div class="bg-white p-3 rounded shadow-sm ticket-table d-none" id="pending-approval-thermal-event-tickets-container">
+                            <h2>Pending Approval Tickets</h2>
+                            <table id="pending-thermal-event-tickets-table" class="table table-bordered table-responsive table-hover align-middle caption-top" width="100%" >
+                                <thead class="table-light text-center col-small">
+                                    <th width="5%"></th>
+                                    <th width="14%">Receipt</th>
+                                    <th width="15%">User Owner</th>
+                                    <th width="39%">Issue Description</th>
+                                    <th width="11%">Status</th>
+                                </thead>
+                            
+                                <tbody class="text-center">
+                                    @foreach ($tickets_waiting_approval as $ticket)
+                                        
                                             <tr>
                                                 <td>
                                                     <a href="/thermal-event-tickets-menu-details/{{ $ticket->id }}">
@@ -104,88 +141,51 @@
                                                     </span>
                                                 </td>
                                             </tr>
-                                                
-                                        @endforeach
-                                    </tbody>
-
-                                </table>
-                            </div>
-
-                            <div class="bg-white p-3 rounded shadow-sm ticket-table d-none" id="pending-approval-thermal-event-tickets-container">
-                                <h2>Pending Approval Tickets</h2>
-                                <table id="pending-thermal-event-tickets-table" class="common-table" width="100%" >
-                                    <thead>
-                                        <th width="5%"></th>
-                                        <th width="14%">Receipt</th>
-                                        <th width="15%">User Owner</th>
-                                        <th width="39%">Issue Description</th>
-                                        <th width="11%">Status</th>
-                                    </thead>
-                                
-                                    <tbody>
-                                        @foreach ($tickets_waiting_approval as $ticket)
                                             
-                                                <tr>
-                                                    <td>
-                                                        <a href="/thermal-event-tickets-menu-details/{{ $ticket->id }}">
-                                                            <button><i class="ti-arrow-right" ></i></button>
-                                                        </a>
-                                                    </td>
-                                                    <td>{{ $ticket->ticket_receipt }}</td>
-                                                    <td>{{ $ticket->user_owner->fullname ?? 'N/A' }}</td>
-                                                    <td>{{ $ticket->description }}</td>
-                                                    
-                                                    <td>
-                                                        <span class="badge rounded-pill bg-{{ $ticket->status_data['color'] ?? 'primary' }} px-3 py-2">
-                                                            {{ $ticket->status_data['text'] }}
-                                                        </span>
-                                                    </td>
-                                                </tr>
-                                                
-                                        @endforeach
-                                    </tbody>    
+                                    @endforeach
+                                </tbody>    
 
-                                </table>
-                            </div>
-
-                            <div class="bg-white p-3 rounded shadow-sm ticket-table d-none" id="all-thermal-event-tickets-container">
-                                
-                                <div class="common-table-filter">
-                                    <div class="filter-group">
-                                        <h2>All Tickets</h2>
-                                        <div class="search-box">
-                                            <i class="ti-search"></i>
-                                            <input class="ajax-search "type="text" placeholder="Search Receipt, SN, PN, Model, CDAX ID" id="search-thermal-event-receipt-input">
-                                        </div>
-                                    </div>
-
-                                    <div class="filter-group">
-                                        <div class="text-gray-500 fs-7 me-2">Ticket Status</div>
-                                        <select class="ajax-filter" name="status">
-                                            <option value="">All</option>
-                                            <option value="1">Open</option>
-                                            <option value="2">Waiting for verifier</option>
-                                            <option value="3">Waiting for approver</option>
-                                            <option value="4">Completed</option>
-                                            <option value="5">Rejected</option>
-
-                                            
-                                        </select>
-                                    </div>
-
-                                </div>
-                                
-                                <div id="all-thermal-event-tickets-table-container">
-                                    @include('tables.all-thermal-event-tickets-table')
-                                </div>
-                            </div>
-
+                            </table>
                         </div>
 
-                        
+                        <div class="bg-white p-3 rounded shadow-sm ticket-table d-none" id="all-thermal-event-tickets-container">
+                            
+                            <div class="common-table-filter">
+                                <div class="filter-group">
+                                    <h2>All Tickets</h2>
+                                    <div class="search-box">
+                                        <i class="ti-search"></i>
+                                        <input class="ajax-search "type="text" placeholder="Search Receipt, SN, PN, Model, CDAX ID" id="search-thermal-event-receipt-input">
+                                    </div>
+                                </div>
+
+                                <div class="filter-group">
+                                    <div class="text-gray-500 fs-7 me-2">Ticket Status</div>
+                                    <select class="ajax-filter" name="status">
+                                        <option value="">All</option>
+                                        <option value="1">Open</option>
+                                        <option value="2">Waiting for verifier</option>
+                                        <option value="3">Waiting for approver</option>
+                                        <option value="4">Completed</option>
+                                        <option value="5">Rejected</option>
+
+                                        
+                                    </select>
+                                </div>
+
+                            </div>
+                            
+                            <div id="all-thermal-event-tickets-table-container">
+                                @include('tables.all-thermal-event-tickets-table')
+                            </div>
+                        </div>
+
                     </div>
+
+                    
                 </div>
             </div>
+            
 
 
             <x-common-ticket-form title="Thermal Event Exceptional Form" action1="/create-thermal-event-ticket" id="create-thermal-event-ticket-form">

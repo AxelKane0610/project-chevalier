@@ -37,82 +37,47 @@
         </x-common-header>
 
 
-        <div class="d-flex flex-grow-1 overflow-hidden vh-100">
-            <div class="container-fluid my-5 flex-grow-1">
-                <div class="row flex-grow-1 h-100">
-                    <div class="col-2 d-flex justify-content-center align-items-center flex-column gap-3">
+        
+        <div class="container-fluid p-5 " style="flex: 1; height: calc(100vh - 10vh); overflow: hidden;">
+            <div class="row" style="height: 100%; flex-wrap: nowrap; align-items: center">
+                <div class="col-2 d-flex justify-content-center align-items-center flex-column gap-3">
 
-                        
-                        <button type="button" class="js-input-required-btn" data-target="create-bbnt-ticket-form"><i class="ti-plus"></i> Create Ticket</button>
-                        
-                        
-                        <button class="btn btn-primary table-btn w-100 position-relative" id="show-all-items-btn" data-target = "pending-bbnt-tickets-container">
-                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
-                                {{$pending_tickets->total()}}
-                            </span>
-                            <i class="ti-timer"></i> 
-                            Pending Tickets
-                        </button>
-
-
-                        <button class="btn btn-primary table-btn w-100 position-relative" id="show-all-items-btn" data-target = "all-bbnt-tickets-container">
-                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
-                                {{$all_tickets->total()}}
-                            </span>
-                            <i class="ti-list"></i> 
-                            Show All Tickets
-                        </button>
-
-                        
+                    
+                    <button type="button" class="js-input-required-btn" data-target="create-bbnt-ticket-form"><i class="ti-plus"></i> Create Ticket</button>
+                    
+                    
+                    <button class="btn btn-primary table-btn w-100 position-relative" id="show-all-items-btn" data-target = "pending-bbnt-tickets-container">
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                            {{$pending_tickets->total()}}
+                        </span>
+                        <i class="ti-timer"></i> 
+                        Pending Tickets
+                    </button>
 
 
-                    </div>
+                    <button class="btn btn-primary table-btn w-100 position-relative" id="show-all-items-btn" data-target = "all-bbnt-tickets-container">
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                            {{$all_tickets->total()}}
+                        </span>
+                        <i class="ti-list"></i> 
+                        Show All Tickets
+                    </button>
 
-                    <div class="col-10 h-100 overflow-auto">
-                        <div class="bg-white p-3 rounded shadow-sm ticket-table" id="pending-bbnt-tickets-container">
-                            @if(auth()->user()->hasRole('ROLE_SUPER_ADMIN') || auth()->user()->hasRole('ROLE_BBNT_PARTNER_ONSITE_ADMIN'))
-                                
-                                <div class="common-table-filter">
-                                    <div class="filter-group">
-                                        <h2>Pending Tickets</h2>
-                                        <div class="search-box">
-                                            <i class="ti-search"></i>
-                                            <input class="ajax-search" type="text" placeholder="Search tên partner, tên document" id="search-bbnt-pending-tickets-input">
-                                        </div>
-                                    </div>
+                    
 
-                                    <div class="filter-group">
-                                        <div class="text-gray-500 fs-7 me-2">Onsite Type</div>
-                                        <select class="ajax-filter" name="onsite_type">
-                                            <option value="">All</option>
-                                            <option value="1">MÁY TÍNH</option>
-                                            <option value="2">MÁY IN</option>
-                                            
-                                        </select>
-                                    </div>
 
-                                    
+                </div>
 
-                                </div>
-
-                            @endif
-
-                            <div id="pending-bbnt-tickets-table-container">
-                                @include('tables.pending-bbnt-tickets-table')
-                            </div>
-
+                <div class="col-10 h-100 overflow-auto">
+                    <div class="bg-white p-3 rounded shadow-sm ticket-table" id="pending-bbnt-tickets-container">
+                        @if(auth()->user()->hasRole('ROLE_SUPER_ADMIN') || auth()->user()->hasRole('ROLE_BBNT_PARTNER_ONSITE_ADMIN'))
                             
-                        </div>
-
-                        <div class="bg-white p-3 rounded shadow-sm ticket-table d-none" id="all-bbnt-tickets-container">
-                            
-                                
                             <div class="common-table-filter">
                                 <div class="filter-group">
-                                    <h2>All Tickets</h2>
+                                    <h2>Pending Tickets</h2>
                                     <div class="search-box">
                                         <i class="ti-search"></i>
-                                        <input class="ajax-search" type="text" placeholder="Search tên document" id="search-bbnt-all-tickets-input">
+                                        <input class="ajax-search" type="text" placeholder="Search tên partner, tên document" id="search-bbnt-pending-tickets-input">
                                     </div>
                                 </div>
 
@@ -129,17 +94,52 @@
                                 
 
                             </div>
+
+                        @endif
+
+                        <div id="pending-bbnt-tickets-table-container">
+                            @include('tables.pending-bbnt-tickets-table')
+                        </div>
+
+                        
+                    </div>
+
+                    <div class="bg-white p-3 rounded shadow-sm ticket-table d-none" id="all-bbnt-tickets-container">
+                        
+                            
+                        <div class="common-table-filter">
+                            <div class="filter-group">
+                                <h2>All Tickets</h2>
+                                <div class="search-box">
+                                    <i class="ti-search"></i>
+                                    <input class="ajax-search" type="text" placeholder="Search tên document" id="search-bbnt-all-tickets-input">
+                                </div>
+                            </div>
+
+                            <div class="filter-group">
+                                <div class="text-gray-500 fs-7 me-2">Onsite Type</div>
+                                <select class="ajax-filter" name="onsite_type">
+                                    <option value="">All</option>
+                                    <option value="1">MÁY TÍNH</option>
+                                    <option value="2">MÁY IN</option>
+                                    
+                                </select>
+                            </div>
+
                             
 
-                            <div id="all-bbnt-tickets-table-container">
-                                @include('tables.all-bbnt-tickets-table')
-                            </div>
-                            
                         </div>
+                        
+
+                        <div id="all-bbnt-tickets-table-container">
+                            @include('tables.all-bbnt-tickets-table')
+                        </div>
+                        
                     </div>
                 </div>
             </div>
         </div>
+        
 
 
         <x-common-ticket-form title="Request nghiệm thu" id="create-bbnt-ticket-form" action1="/create-bbnt-ticket">

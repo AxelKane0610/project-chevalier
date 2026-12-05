@@ -36,82 +36,82 @@
             </li>
         </x-common-header>
 
-        <div class="d-flex flex-grow-1 overflow-hidden vh-100">
-            <div class="container-fluid my-5 flex-grow-1">
-                <div class="row flex-grow-1 h-100">
-                    <div class="col-2 d-flex justify-content-center align-items-center flex-column gap-3">
-                        <button type="button" class="js-input-required-btn" data-target="create-spectre-crown-warehouse-item-form"><i class="ti-plus"></i> Nhập kho</button>
-                        
+        
+        <div class="container-fluid p-5 " style="flex: 1; height: calc(100vh - 10vh); overflow: hidden;">
+            <div class="row" style="height: 100%; flex-wrap: nowrap; align-items: center">
+                <div class="col-2 d-flex justify-content-center align-items-center flex-column gap-3">
+                    <button type="button" class="js-input-required-btn" data-target="create-spectre-crown-warehouse-item-form"><i class="ti-plus"></i> Nhập kho</button>
+                    
 
 
-                    </div>
+                </div>
 
-                    <div class="col-10 h-100 overflow-auto">
-                        <div class="bg-white p-3 rounded shadow-sm ticket-table" id="all-spectre-crown-items-container">
-                            <div class="common-table-filter">
-                                <div class="filter-group">
-                                    <div class="search-box">
-                                        <i class="ti-search"></i>
-                                        <input type="text" placeholder="Search Serial, Box SN, Product Number & Model" id="search-spectre-crown-warehouse-input" class="ajax-search">
-                                    </div>
+                <div class="col-10 h-100 overflow-auto">
+                    <div class="bg-white p-3 rounded shadow-sm ticket-table" id="all-spectre-crown-items-container">
+                        <div class="common-table-filter">
+                            <div class="filter-group">
+                                <div class="search-box">
+                                    <i class="ti-search"></i>
+                                    <input type="text" placeholder="Search Serial, Box SN, Product Number & Model" id="search-spectre-crown-warehouse-input" class="ajax-search">
                                 </div>
-                                
-                                <div class="filter-group" >
-                                    <div class="text-gray-500 fs-7 me-2">Category:</div>
-                                    <select id="category-filter" class="ajax-filter" name="category">
-                                        <option value="">All</option>
-                                        <option value="1">Laptop</option>
-                                        <option value="2">Accessories (Chuột, phím,...)</option>
-                                        <option value="3">Màn hình</option>
-                                        <option value="4">Máy scanner</option>
-                                        <option value="5">PC (Máy tính để bàn)</option>
-                                        <option value="6">Máy in khổ lớn</option>
-                                        <option value="7">Máy in khổ nhỏ</option>
-                                        <option value="8">Khác</option>
-                                    </select>
-                                </div>
-                                
-                                <div class="filter-group">
-                                    <div class="text-gray-500 fs-7 me-2">Warehouse:</div>
-                                    <select id="warehouse-filter" class="ajax-filter" name="warehouse">
-                                        <option value="">All</option>
-                                        <option value="1">Spectre</option>
-                                        <option value="2">CROWN HCM</option>
-                                        <option value="3">CROWN HN</option>
-                                    </select>
-                                </div>
-
-                                <div class="filter-group">
-                                    <div class="text-gray-500 fs-7 me-2">Availability:</div>
-                                    <select id="availability-filter" class="ajax-filter" name="availability" >
-                                        <option value="">All</option>
-                                        <option value="1">Available</option>
-                                        <option value="2">Not Available</option>
-                                        <option value="3">In Use</option>
-                                    </select>
-                                </div>
-
-                                <div class="filter-group">
-                                    <div class="text-gray-500 fs-7 me-2">Condition:</div>
-                                    <select id="condition-filter" class="ajax-filter" name="condition">
-                                        <option value="">All</option>
-                                        <option value="1">Good working</option>
-                                        <option value="2">Not tested</option>
-                                        <option value="3">Can't use</option>
-                                    </select>
-                                </div>
-
-
                             </div>
-                            <div id="all-spectre-crown-items-table-container">
-                                @include('tables.spectre-crown-warehouse-items-table')
+                            
+                            <div class="filter-group" >
+                                <div class="text-gray-500 fs-7 me-2">Category:</div>
+                                <select id="category-filter" class="ajax-filter" name="category">
+                                    <option value="">All</option>
+                                    <option value="1">Laptop</option>
+                                    <option value="2">Accessories (Chuột, phím,...)</option>
+                                    <option value="3">Màn hình</option>
+                                    <option value="4">Máy scanner</option>
+                                    <option value="5">PC (Máy tính để bàn)</option>
+                                    <option value="6">Máy in khổ lớn</option>
+                                    <option value="7">Máy in khổ nhỏ</option>
+                                    <option value="8">Khác</option>
+                                </select>
                             </div>
+                            
+                            <div class="filter-group">
+                                <div class="text-gray-500 fs-7 me-2">Warehouse:</div>
+                                <select id="warehouse-filter" class="ajax-filter" name="warehouse">
+                                    <option value="">All</option>
+                                    <option value="1">Spectre</option>
+                                    <option value="2">CROWN HCM</option>
+                                    <option value="3">CROWN HN</option>
+                                </select>
+                            </div>
+
+                            <div class="filter-group">
+                                <div class="text-gray-500 fs-7 me-2">Availability:</div>
+                                <select id="availability-filter" class="ajax-filter" name="availability" >
+                                    <option value="">All</option>
+                                    <option value="1">Available</option>
+                                    <option value="2">Not Available</option>
+                                    <option value="3">In Use</option>
+                                </select>
+                            </div>
+
+                            <div class="filter-group">
+                                <div class="text-gray-500 fs-7 me-2">Condition:</div>
+                                <select id="condition-filter" class="ajax-filter" name="condition">
+                                    <option value="">All</option>
+                                    <option value="1">Good working</option>
+                                    <option value="2">Not tested</option>
+                                    <option value="3">Can't use</option>
+                                </select>
+                            </div>
+
 
                         </div>
+                        <div id="all-spectre-crown-items-table-container">
+                            @include('tables.spectre-crown-warehouse-items-table')
+                        </div>
+
                     </div>
                 </div>
             </div>
         </div>
+        
 
         <x-common-ticket-form title="Nhập kho" id="create-spectre-crown-warehouse-item-form" action1="/import-asset">
             @method('POST')

@@ -41,9 +41,9 @@
             </x-common-header>
 
 
-            <div class="d-flex flex-grow-1 overflow-hidden vh-100">
-                <div class="container-fluid my-5 flex-grow-1">
-                    <div class="row flex-grow-1 h-100">
+            
+                <div class="container-fluid p-5 " style="flex: 1; height: calc(100vh - 10vh); overflow: hidden;">
+                    <div class="row" style="height: 100%; flex-wrap: nowrap; align-items: center">
                         <div class="col-2 d-flex justify-content-center align-items-center flex-column gap-3">
                             @if (auth()->user()->hasRole('ROLE_SUPER_ADMIN') || auth()->user()->hasRole('ROLE_TRAINING_ADMIN'))
                                 <button type="button" class="js-input-required-btn" data-target="create-training-request"><i class="ti-plus"></i> Request Training</button>
@@ -248,7 +248,7 @@
                         
                     </div>
                 </div>
-            </div>
+            
 
 
         <x-common-ticket-form title="Request Training" action1="/request-training" id="create-training-request">

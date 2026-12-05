@@ -2,19 +2,20 @@
     {{ $all_country_team_training_tickets->withQueryString()->links('pagination::bootstrap-5') }}
 </div>
 
-<table id="your-team-country-tickets-table" class="common-table mh-100" width="100%" >
+<table id="your-team-country-tickets-table" class="table table-bordered table-responsive table-hover align-middle caption-top" width="100%" >
+    <thead>
+        <tr class="table-light text-center col-small">
+            <th class="col-small"></th>
+            <th class="col-medium">User Owner</th>
+            <th class="col-medium">Training No</th>
+            <th class="col-medium">Status</th>
+            <th class="col-medium">Start Date</th>
+            <th class="col-medium">End Date</th>
 
-    <tr>
-        <th width="5%"></th>
-        <th width="10%">User Owner</th>
-        <th width="20%">Training No</th>
-        <th width="20%">Status</th>
-        <th width="20%">Start Date</th>
-        <th width="20%">End Date</th>
+        </tr>
+    </thead>
 
-    </tr>
-
-    <tbody>
+    <tbody class="text-center">
         
 
         @foreach($all_country_team_training_tickets as $ticket)

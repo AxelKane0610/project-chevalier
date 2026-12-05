@@ -2,18 +2,20 @@
     {{ $all_tickets->withQueryString()->links('pagination::bootstrap-5') }}
 </div>
 
-<table id="all-loan-unit-part-tickets-table" class="common-table" width="100%" >
-    <thead>
-        <th width="5%"></th>
-        <th width="15%">Receipt</th>
-        <th width="15%">User Owner</th>
-        <th width="15%">Status</th>
-        <th width="15%">Customer Unit Info</th>
+<table id="all-loan-unit-part-tickets-table" class="table table-bordered table-responsive table-hover align-middle caption-top" width="100%" >
+    <thead class="table-light text-center col-small">
+        <tr>
+            <th width="5%"></th>
+            <th width="15%">Receipt</th>
+            <th width="15%">User Owner</th>
+            <th width="15%">Status</th>
+            <th width="15%">Customer Unit Info</th>
+        </tr>
         
 
     </thead>
 
-    <tbody>
+    <tbody class="text-center">
         @foreach ($all_tickets as $ticket)
             <tr>
                 <td>

@@ -3,8 +3,8 @@
 </div>
 
 <div class="common-table-container" style="overflow-y: scroll; height: 400px;">
-    <table id="ttex-tickets-booked-today-table" class="common-table" width="100%" >
-        <thead>
+    <table id="ttex-tickets-booked-today-table" class="table table-bordered table-responsive table-hover align-middle caption-top" width="100%" >
+        <thead class="table-light text-center col-small">
             <tr>
                 <th width="5%"></th>
                 <th width="10%">Shipment Type</th>
@@ -17,7 +17,7 @@
             </tr>
         </thead>
 
-        <tbody>
+        <tbody class="text-center">
             @foreach ($tickets_booked_today as $ticket)
                 
                     <tr>

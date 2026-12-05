@@ -5,9 +5,7 @@
 
 <div class="common-table-container">
     <table id="hps-warehouse-items-table" class="table table-bordered table-responsive table-hover align-middle caption-top" width="100%" >
-        <caption>
-            
-        </caption>
+        
         <thead class="table-light text-center col-small">
             <tr>
                 <th class="col-small"></th> 

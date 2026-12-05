@@ -37,128 +37,128 @@
         </x-common-header>
 
 
-        {{-- <div class="d-flex flex-grow-1 overflow-hidden vh-100"> --}}
-            <div class="container-fluid p-5 " style="flex: 1; height: calc(100vh - 10vh); overflow: hidden;">
-                <div class="row" style="height: 100%; flex-wrap: nowrap; align-items: center">
-                    <div class="col-2 d-flex justify-content-center align-items-center flex-column gap-3">
+        
+        <div class="container-fluid p-5 " style="flex: 1; height: calc(100vh - 10vh); overflow: hidden;">
+            <div class="row" style="height: 100%; flex-wrap: nowrap; align-items: center">
+                <div class="col-2 d-flex justify-content-center align-items-center flex-column gap-3">
 
-                        @if (auth()->user()->hasRole('ROLE_SUPER_ADMIN') || auth()->user()->hasRole('ROLE_HPS_WAREHOUSE_ADMIN'))
-                            <button type="button" class="js-input-required-btn" data-target="import-hps-warehouse-item-form"><i class="ti-plus"></i> Nhập kho</button>
-                        @endif
+                    @if (auth()->user()->hasRole('ROLE_SUPER_ADMIN') || auth()->user()->hasRole('ROLE_HPS_WAREHOUSE_ADMIN'))
+                        <button type="button" class="js-input-required-btn" data-target="import-hps-warehouse-item-form"><i class="ti-plus"></i> Nhập kho</button>
+                    @endif
 
-                        <button class="btn btn-primary table-btn w-100 position-relative" id="show-all-items-btn" data-target = "all-hps-items-container">
-                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
-                                {{$items->total()}}
-                            </span>
-                            <i class="ti-list"></i> 
-                            Show All
-                        </button>
+                    <button class="btn btn-primary table-btn w-100 position-relative" id="show-all-items-btn" data-target = "all-hps-items-container">
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                            {{$items->total()}}
+                        </span>
+                        <i class="ti-list"></i> 
+                        Show All
+                    </button>
 
-                        <button class="btn btn-primary table-btn w-100 position-relative" id="show-pending-items-btn" data-target = "pending-hps-items-container">
-                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
-                                {{$pending_items->total()}}
-                            </span>
-                            <i class="ti-timer"></i> 
-                            Show Pending Items
-                        </button>
+                    <button class="btn btn-primary table-btn w-100 position-relative" id="show-pending-items-btn" data-target = "pending-hps-items-container">
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                            {{$pending_items->total()}}
+                        </span>
+                        <i class="ti-timer"></i> 
+                        Show Pending Items
+                    </button>
 
+
+                </div>
+
+                <div class="col-10 h-100 overflow-auto">
+                    <div class="bg-white p-3 rounded shadow-sm ticket-table" id="all-hps-items-container">
+                        <div class="common-table-filter">
+                            <div class="filter-group">
+                                <div class="search-box">
+                                    <i class="ti-search"></i>
+                                    <input type="text" placeholder="Search Serial, Box SN, Product Number, Model, Invoice" id="search-hps-warehouse-input" class="ajax-search">
+                                </div>
+                            </div>
+                            
+                            <div class="filter-group">
+                                <div class="text-gray-500 fs-7 me-2">Current Status:</div>
+                                <select name="current_status"  class="ajax-filter">
+                                    <option value="">All</option>
+                                    <option value="1">Đang lưu kho</option>
+                                    <option value="2">Đã hủy</option>
+                                    <option value="3">Đã xuất máy, chờ thu hồi</option>
+                                    <option value="4">Chờ hủy</option>
+                                    <option value="5">Handover</option>
+                                </select>
+                            </div>
+                            
+                            <div class="filter-group">
+                                <div class="text-gray-500 fs-7 me-2">Current Site:</div>
+                                <select name="current_site" class="ajax-filter">
+                                    <option value="">All</option>
+                                    <option value="1">HCM</option>
+                                    <option value="2">HN</option>
+                                    <option value="3">DN</option>
+                                    <option value="4">CT</option>
+                                </select>
+                            </div>
+
+                            <div class="filter-group">
+                                <div class="text-gray-500 fs-7 me-2">Tình trạng máy:</div>
+                                <select name="unit_re_import_status" class="ajax-filter">
+                                    <option value="">All</option>
+                                    <option value="1">New</option>
+                                    <option value="2">Good</option>
+                                    <option value="3">DOA</option>
+                                    <option value="4">Not good</option>
+                                    <option value="5">Scrap</option>
+
+                                </select>
+                            </div>
+
+                            
+
+
+                        </div>
+                        <div id="all-hps-items-table-container">
+                            @include('tables.hps-warehouse-items-table')
+                        </div>
 
                     </div>
 
-                    <div class="col-10 h-100 overflow-auto">
-                        <div class="bg-white p-3 rounded shadow-sm ticket-table" id="all-hps-items-container">
-                            <div class="common-table-filter">
-                                <div class="filter-group">
-                                    <div class="search-box">
-                                        <i class="ti-search"></i>
-                                        <input type="text" placeholder="Search Serial, Box SN, Product Number, Model, Invoice" id="search-hps-warehouse-input" class="ajax-search">
-                                    </div>
+
+                    <div class="bg-white p-3 rounded shadow-sm ticket-table d-none" id="pending-hps-items-container" >
+                        <div class="common-table-filter">
+                            <div class="filter-group">
+                                <div class="search-box">
+                                    <i class="ti-search"></i>
+                                    <input type="text" placeholder="Search Serial, Box SN, Product Number, Model, Invoice" id="search-hps-warehouse-input" class="ajax-search">
                                 </div>
-                                
-                                <div class="filter-group">
-                                    <div class="text-gray-500 fs-7 me-2">Current Status:</div>
-                                    <select name="current_status"  class="ajax-filter">
-                                        <option value="">All</option>
-                                        <option value="1">Đang lưu kho</option>
-                                        <option value="2">Đã hủy</option>
-                                        <option value="3">Đã xuất máy, chờ thu hồi</option>
-                                        <option value="4">Chờ hủy</option>
-                                        <option value="5">Handover</option>
-                                    </select>
-                                </div>
-                                
-                                <div class="filter-group">
-                                    <div class="text-gray-500 fs-7 me-2">Current Site:</div>
-                                    <select name="current_site" class="ajax-filter">
-                                        <option value="">All</option>
-                                        <option value="1">HCM</option>
-                                        <option value="2">HN</option>
-                                        <option value="3">DN</option>
-                                        <option value="4">CT</option>
-                                    </select>
-                                </div>
-
-                                <div class="filter-group">
-                                    <div class="text-gray-500 fs-7 me-2">Tình trạng máy:</div>
-                                    <select name="unit_re_import_status" class="ajax-filter">
-                                        <option value="">All</option>
-                                        <option value="1">New</option>
-                                        <option value="2">Good</option>
-                                        <option value="3">DOA</option>
-                                        <option value="4">Not good</option>
-                                        <option value="5">Scrap</option>
-
-                                    </select>
-                                </div>
-
-                                
-
-
                             </div>
-                            <div id="all-hps-items-table-container">
-                                @include('tables.hps-warehouse-items-table')
-                            </div>
-
-                        </div>
-
-
-                        <div class="bg-white p-3 rounded shadow-sm ticket-table d-none" id="pending-hps-items-container" >
-                            <div class="common-table-filter">
-                                <div class="filter-group">
-                                    <div class="search-box">
-                                        <i class="ti-search"></i>
-                                        <input type="text" placeholder="Search Serial, Box SN, Product Number, Model, Invoice" id="search-hps-warehouse-input" class="ajax-search">
-                                    </div>
-                                </div>
-                                
                             
-                                
-                                <div class="filter-group">
-                                    <div class="text-gray-500 fs-7 me-2">Site:</div>
-                                    <select name="current_site" class="ajax-filter">
-                                        <option value="">All</option>
-                                        <option value="1">HCM</option>
-                                        <option value="2">HN</option>
-                                        <option value="3">DN</option>
-                                        <option value="4">CT</option>
-                                    </select>
-                                </div>
-
-                                
-
-                                
-
-
+                        
+                            
+                            <div class="filter-group">
+                                <div class="text-gray-500 fs-7 me-2">Site:</div>
+                                <select name="current_site" class="ajax-filter">
+                                    <option value="">All</option>
+                                    <option value="1">HCM</option>
+                                    <option value="2">HN</option>
+                                    <option value="3">DN</option>
+                                    <option value="4">CT</option>
+                                </select>
                             </div>
-                            <div id="pending-hps-items-table-container">
-                                @include('tables.hps-warehouse-pending-items-table')
-                            </div>
+
+                            
+
+                            
+
 
                         </div>
+                        <div id="pending-hps-items-table-container">
+                            @include('tables.hps-warehouse-pending-items-table')
+                        </div>
+
                     </div>
                 </div>
             </div>
-        {{-- </div> --}}
+        </div>
+        
 
     <x-common-ticket-form title="Nhập kho" id="import-hps-warehouse-item-form" action1="/import-asset">
         @method('POST')

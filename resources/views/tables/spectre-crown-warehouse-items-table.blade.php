@@ -4,8 +4,8 @@
 </div>
 
 <div class="common-table-container">
-    <table id="spectre-crown-warehouse-items-table" class="common-table" width="100%" >
-        <thead>
+    <table id="spectre-crown-warehouse-items-table" class="table table-bordered table-responsive table-hover align-middle caption-top" width="100%" >
+        <thead class="table-light text-center col-small">
             <th width="5%"></th>
             <th width="5%">Asset Tag</th>
             <th width="10%">Serial Number</th>
@@ -19,7 +19,7 @@
 
         </thead>
 
-        <tbody>
+        <tbody class="text-center">
             @foreach ($items as $item)
                 
                 <tr

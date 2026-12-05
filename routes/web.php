@@ -185,6 +185,7 @@ Route::middleware(['auth'])->group(function () {
         Route::post('/request-sale-support-invoice-exceptional-ticket/{id}', [InvoiceExceptionalTicketsController::class, 'Request_Sale_Support'])->name('request-sale-support-invoice-exceptional-ticket');
 
         Route::get('/invoice-exceptional-menu/filter-all-tickets', [InvoiceExceptionalTicketsController::class, 'Filter_All_Tickets']);
+        Route::get('/invoice-exceptional-menu/filter-pending-tickets', [InvoiceExceptionalTicketsController::class, 'Filter_Pending_Tickets']);
 
     });
 

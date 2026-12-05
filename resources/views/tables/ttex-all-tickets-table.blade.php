@@ -3,9 +3,9 @@
 </div>
 
 
-<div class="common-table-container" style="overflow-y: scroll; height: 400px;">
-    <table id="all-ttex-tickets-table" class="common-table " width="100%" >
-        <thead>
+<div class="common-table-container" style="overflow-y: scroll; height: 100%">
+    <table id="all-ttex-tickets-table" class="table table-bordered table-responsive table-hover align-middle caption-top " width="100%" >
+        <thead class="table-light text-center col-small">
             <tr>
                 <th width="5%"></th>
                 <th width="10%">TTEX Bill</th>
@@ -18,7 +18,7 @@
 
         </thead>
 
-        <tbody >
+        <tbody class="text-center">
             @foreach ($tickets as $ticket)
                 
                     <tr>
