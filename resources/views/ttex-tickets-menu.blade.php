@@ -112,7 +112,7 @@
                         
                         <div class="bg-white p-3 rounded shadow-sm ticket-table" style="overflow-y: scroll; height: auto; max-height: 100%" id="pending-good-part-ttex-tickets-container">
                             <h2>Pending Good Part Tickets</h2>
-                            <table id="pending-ttex-tickets-table" class="table table-bordered table-responsive table-hover align-middle caption-top" width="100%" style="height: 400px;">
+                            <table id="pending-ttex-tickets-table" class="table table-bordered table-responsive table-hover align-middle caption-top" width="100%">
                                 <thead class="table-light text-center col-small">
                                     <th width="5%"></th>
                                     <th width="10%">Shipment Type</th>
@@ -272,8 +272,8 @@
 
                 <lable>Shipment Type</label>
                 <select name="shipment_type" class="ticket-form-body-input">
-                    <option value="1">Tài liệu</option>
                     <option value="2">Thiết bị điện/điện tử</option>
+                    <option value="1">Tài liệu</option>
                     <option value="3">Văn phòng phẩm</option>
 
                 </select>

@@ -6,16 +6,18 @@
 <div class="common-table-container">
     <table id="spectre-crown-warehouse-items-table" class="table table-bordered table-responsive table-hover align-middle caption-top" width="100%" >
         <thead class="table-light text-center col-small">
-            <th width="5%"></th>
-            <th width="5%">Asset Tag</th>
-            <th width="10%">Serial Number</th>
-            <th width="10%">Box SN</th>
-            <th width="10%">Product Number</th>
-            <th width="20%">Model</th>
-            <th width="10%">Category</th>
-            <th width="10%">Warehouse</th>
-            <th width="10%">Available Status</th>
-            <th width="10%">Condition</th>
+            <tr>
+                <th class="col-small"></th>
+                <th class="col-medium">Asset Tag</th>
+                <th class="col-medium">Serial Number</th>
+                <th class="col-medium">Box SN</th>
+                <th class="col-medium">Product Number</th>
+                <th class="col-large">Model</th>
+                <th class="col-medium">Category</th>
+                <th class="col-medium">Warehouse</th>
+                <th class="col-medium">Available Status</th>
+                <th class="col-medium">Condition</th>
+            </tr>
 
         </thead>
 

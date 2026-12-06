@@ -132,10 +132,14 @@ class TTEXTicketsController extends Controller
             $search = $request->search;
 
             $query->where(function ($q) use ($search) {
-                $q->where('ttex_bill', 'like', "%{$search}%")
+                $q->orWhereHas('user_owner', function ($user) use ($search) {
+                    $user->where('fullname', 'like', "%{$search}%");
+                })
+                    ->orwhere('ttex_bill', 'like', "%{$search}%")
                     ->orWhere('shipment_description', 'like', "%{$search}%")
                     ->orWhere('sender_info', 'like', "%{$search}%")
-                    ->orWhere('receiver_info', 'like', "%{$search}%");
+                    ->orWhere('receiver_info', 'like', "%{$search}%")
+                    ->orWhere('note', 'like', "%{$search}%");
             });
         }
 

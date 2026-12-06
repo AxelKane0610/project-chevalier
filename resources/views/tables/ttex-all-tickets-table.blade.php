@@ -7,13 +7,14 @@
     <table id="all-ttex-tickets-table" class="table table-bordered table-responsive table-hover align-middle caption-top " width="100%" >
         <thead class="table-light text-center col-small">
             <tr>
-                <th width="5%"></th>
-                <th width="10%">TTEX Bill</th>
-                <th width="10%">User Owner</th>
-                <th width="20%">Người gửi</th>
-                <th width="20%">Người nhận</th>
-                <th width="20%">Mô tả hàng hóa</th>
-                <th width="10%">Status</th>
+                <th class="col-small"></th>
+                <th class="col-medium">TTEX Bill</th>
+                <th class="col-medium">User Owner</th>
+                <th class="col-large">Người gửi</th>
+                <th class="col-large">Người nhận</th>
+                <th class="col-large">Mô tả hàng hóa</th>
+                <th class="col-medium">Note</th>
+                <th class="col-medium">Status</th>
             </tr>
 
         </thead>
@@ -32,7 +33,7 @@
                         <td>{{ $ticket->sender_info }}</td>
                         <td>{{ $ticket->receiver_info }}</td>
                         <td>{{ $ticket->shipment_description }}</td>
-                        
+                        <td>{{ $ticket->note }}</td>
                         <td>
                             <span class="badge rounded-pill bg-{{ $ticket->status_data['color'] ?? 'primary' }} px-3 py-2">
                                 {{ $ticket->status_data['text'] }}

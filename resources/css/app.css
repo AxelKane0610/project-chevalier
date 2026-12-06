@@ -71,7 +71,8 @@ html, body{
     width:100vw !important;
     height:100vh !important;
     
-    background-image:url("/imgs/blue_vector_background.svg") ;
+    /* background-image:url("/imgs/blue_vector_background.svg") ; */
+    background-image:url("/imgs/christmas_background.png") ;
     background-size:cover;
     
     z-index: -1;
