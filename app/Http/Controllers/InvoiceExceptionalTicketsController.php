@@ -420,21 +420,22 @@ class InvoiceExceptionalTicketsController extends Controller
 
     public function Send_Approve_Invoice_Exceptional($id) {
         $ticket = Invoice_Exceptional_Tickets_Model::with('user_owner', 'active_attachments')->findOrFail($id);
+        $attachments = $ticket->active_attachments->map(function ($file) {
+            return [
+                'fileName' => basename($file->file_path),
+                'fileContent' => base64_encode(
+                    Storage::disk('attachments')->get(
+                        $file->file_path
+                    )
+                ),
+            ];
+        });
         try {
             if ($ticket->status == '1' && $ticket->highest_approved_step == '1') {
                 
                 $ticket->status = '2';
                 $ticket->save();
-                $attachments = $ticket->active_attachments->map(function ($file) {
-                    return [
-                        'fileName' => basename($file->file_path),
-                        'fileContent' => base64_encode(
-                            Storage::disk('attachments')->get(
-                                $file->file_path
-                            )
-                        ),
-                    ];
-                });
+                
                 try {
                     $send_approval = Http::post(config('services.api_service.invoice_exceptional_create_ticket_request_url'), [
                         'ticket_id' => $ticket->id,
@@ -523,6 +524,7 @@ class InvoiceExceptionalTicketsController extends Controller
                         },
                         'support_type_id' => $ticket->support_type,
                         'description' => $ticket->description,
+                        'attachments' => $attachments,
                     ]);
 
                     if ($send_approval->successful()) {
