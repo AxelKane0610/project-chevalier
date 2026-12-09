@@ -468,16 +468,18 @@ class InvoiceExceptionalTicketsController extends Controller
                     ]);
 
                     if ($send_approval->successful()) {
-                        return response()->json([
-                            'success' => true,
-                            'message' => 'Sent approve successfully'
-                        ]);
                         tracking_info_service::add(
                             $ticket->id, 
                             auth()->id(), 
                             7,
                             'sent approval request at'
                         );
+                        
+                        return response()->json([
+                            'success' => true,
+                            'message' => 'Sent approve successfully'
+                        ]);
+                        
                     } else {
                         // Xử lý lỗi nếu phản hồi không thành công
                         return response()->json([
@@ -534,6 +536,11 @@ class InvoiceExceptionalTicketsController extends Controller
                             7,
                             'sent approval request at'
                         );
+                        return response()->json([
+                            'success' => true,
+                            'message' => 'Sent approve successfully'
+                        ]);
+                        
                     } else {
                         // Xử lý lỗi nếu phản hồi không thành công
                         return response()->json([

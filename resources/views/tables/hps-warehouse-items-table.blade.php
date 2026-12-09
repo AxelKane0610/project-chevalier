@@ -36,19 +36,19 @@
                     <td>{{ $item->model }}</td>
                     
                     <td>
-                        <span class="badge rounded-pill bg-{{ $item->current_site_data['color'] ?? 'primary' }} px-3 py-2">
+                        <span class="badge rounded-pill bg-{{ $item->current_site_data['color'] ?? 'primary' }} px-3 py-2 text-wrap text-start">
                             {{ $item->current_site_data['text'] }}
                         </span>
                     </td>
                     
                     <td>
-                        <span class="badge rounded-pill bg-{{ $item->current_status_data['color'] ?? 'primary' }} px-3 py-2">
+                        <span class="badge rounded-pill bg-{{ $item->current_status_data['color'] ?? 'primary' }} px-3 py-2 text-wrap text-start">
                             {{ $item->current_status_data['text'] }}
                         </span>
                     </td>
                     
                     <td>
-                        <span class="badge rounded-pill bg-{{ $item->unit_re_import_status_data['color'] ?? 'primary' }} px-3 py-2">
+                        <span class="badge rounded-pill bg-{{ $item->unit_re_import_status_data['color'] ?? 'primary' }} px-3 py-2 text-wrap text-start">
                             {{ $item->unit_re_import_status_data['text'] }}
                         </span>
                     </td>

@@ -69,7 +69,7 @@
 
             
                 
-            <div class="container-fluid p-5 " style="flex: 1; height: calc(100vh - 10vh); overflow: hidden;">
+            <div class="container-fluid p-3 " style="flex: 1; height: calc(100vh - 10vh); overflow: hidden;">
                 <div class="row" style="height: 100%; flex-wrap: nowrap; align-items: center">
                     <div class="col-2 d-flex justify-content-center align-items-center flex-column gap-3">
                         <button type="button" class="js-input-required-btn" data-target="create-ttex-ticket-form"><i class="ti-plus"></i> Create Ticket</button>
@@ -110,52 +110,9 @@
                         
 
                         
-                        <div class="bg-white p-3 rounded shadow-sm ticket-table" style="overflow-y: scroll; height: auto; max-height: 100%" id="pending-good-part-ttex-tickets-container">
+                        <div class="bg-white p-3 rounded shadow-sm ticket-table " style="overflow-y: scroll; height: auto; max-height: 100%" id="pending-good-part-ttex-tickets-container">
                             <h2>Pending Good Part Tickets</h2>
-                            <table id="pending-ttex-tickets-table" class="table table-bordered table-responsive table-hover align-middle caption-top" width="100%">
-                                <thead class="table-light text-center col-small">
-                                    <th width="5%"></th>
-                                    <th width="10%">Shipment Type</th>
-                                    <th width="20%">Người gửi</th>
-                                    <th width="20%">Người nhận</th>
-                                    <th width="20%">Mô tả hàng hóa</th>
-                                    <th width="15%">Note</th>
-                                    <th width="10%">Status</th>
-
-                                </thead>
-                            
-                                <tbody class="text-center">
-                                    @foreach ($tickets_good_part_pending as $ticket)
-                                        
-                                            <tr>
-                                                <td>
-
-                                                    
-                                                    <a href="/ttex-tickets-menu-details/{{ $ticket->id }}">
-                                                        <button><i class="ti-arrow-right" ></i></button>
-                                                    </a>
-                                                </td>
-                                                <td>
-                                                    <span class="badge rounded-pill bg-{{ $ticket->shipment_type_data['color'] ?? 'primary' }} px-3 py-2">
-                                                        {{ $ticket->shipment_type_data['text'] }}
-                                                    </span>
-                                                </td>
-                                                <td>{{ $ticket->sender_info  }}</td>
-                                                <td>{{ $ticket->receiver_info }}</td>
-                                                <td>{{ $ticket->shipment_description }}</td>
-                                                <td>{{ $ticket->note }}</td>
-                                                
-                                                <td>
-                                                    <span class="badge rounded-pill bg-{{ $ticket->status_data['color'] ?? 'primary' }} px-3 py-2">
-                                                        {{ $ticket->status_data['text'] }}
-                                                    </span>
-                                                </td>
-                                            </tr>
-                                            
-                                    @endforeach
-                                </tbody>
-
-                            </table>
+                            @include('tables.ttex-good-part-tickets-table')
                             
 
                         </div>

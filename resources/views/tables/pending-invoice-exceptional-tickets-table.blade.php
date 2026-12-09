@@ -2,7 +2,7 @@
     {{ $pending_tickets->withQueryString()->links('pagination::bootstrap-5') }}
 </div>
 
-
+<div class="common-table-container">
 <table class="table table-bordered table-responsive table-hover align-middle caption-top pending-invoice-exceptional-tickets-table" width="100%" >
     <thead class="table-light text-center col-small">
         <tr>
@@ -27,14 +27,14 @@
                 <td>{{ $ticket->ticket_receipt }}</td>
                 <td>
                     
-                    <span class="badge rounded-pill bg-{{ $ticket->support_type_data['color'] ?? 'primary' }} px-3 py-2">
+                    <span class="badge rounded-pill bg-{{ $ticket->support_type_data['color'] ?? 'primary' }} px-3 py-2 text-wrap text-start">
                         {{ $ticket->support_type_data['text'] }}
                     </span>
                 </td>
                 <td>{{ $ticket->description }}</td>
                 <td>{{ $ticket->product_model }}</td>
                 <td>
-                    <span class="badge rounded-pill bg-{{ $ticket->status_data['color'] ?? 'primary' }} px-3 py-2">
+                    <span class="badge rounded-pill bg-{{ $ticket->status_data['color'] ?? 'primary' }} px-3 py-2 text-wrap text-start">
                         {{ $ticket->status_data['text'] }}
                     </span>
                 </td>
@@ -43,3 +43,4 @@
         @endforeach
     </tbody>
 </table>
+</div>

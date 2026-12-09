@@ -7,14 +7,14 @@
     <table id="pending-ttex-tickets-table" class="table table-bordered table-responsive table-hover align-middle caption-top" width="100%" >
         <thead class="table-light text-center col-small">
             <tr>
-                <th width="5%"></th>
-                <th width="10%">Shipment Type</th>
-                <th width="20%">Người gửi</th>
-                <th width="20%">Người nhận</th>
-                <th width="20%">Mô tả hàng hóa</th>
-                <th width="15%">Note</th>
-                <th width="10%">Hạn trả def cho kho</th>
-                <th width="10%">Status</th>
+                <th class="col-small"></th>
+                <th class="col-medium">Shipment Type</th>
+                <th class="col-medium">Người gửi</th>
+                <th class="col-medium">Người nhận</th>
+                <th class="col-large">Mô tả hàng hóa</th>
+                <th class="col-medium">Note</th>
+                <th class="col-medium">Hạn trả def cho kho</th>
+                <th class="col-medium">Status</th>
 
             </tr>
         </thead>
