@@ -71,94 +71,99 @@
 
         </x-common-header>
 
-        <div class="common-table-container">
-            <table class="common-table" width="100%">
-                <th width="50px"></th>
-                <th width="50px">Part Request</th>
-                <th width="50px">Status</th>
-                <th width="50px">Loan Unit Asset Tag</th> 
-                <th width="50px">Loan Unit Serial Number</th> 
-                <th width="50px">CT Loaned</th>
-                <th width="50px">New CT Return</th>
-                <th width="50px">Original</th>
-                <th width="50px">Start Date</th>
-                <th width="50px">End Date</th>
-                <th width="50px">Note</th>
+        <div class="table-responsive p-2">
+            <table class="table table-bordered table-responsive table-hover align-middle">
+                <thead class="table-light text-center">
+                    <tr>
+                        <th></th>
+                        <th>Part Request</th>
+                        <th>Status</th>
+                        <th>Loan Unit Asset Tag</th> 
+                        <th>Loan Unit Serial Number</th> 
+                        <th>CT Loaned</th>
+                        <th>New CT Return</th>
+                        <th>Original</th>
+                        <th>Start Date</th>
+                        <th>End Date</th>
+                        <th>Note</th>
+                    </tr>
+                </thead>
 
+                <tbody class="text-center col-small">
+                    @foreach($ticket->parts_details as $parts)
+                    <tr>
+                        <td>
+                            <div class="d-flex justify-content-center align-items-center gap-2 flex-row">
+                                @if(($parts->status == '1' && $ticket->user_id == auth()->user()->id && ($ticket->status == '1' || $ticket->status == '2')) || (auth()->user()->hasRole('ROLE_SUPER_ADMIN') || auth()->user()->hasRole('ROLE_LOAN_UNIT_ADMIN')))
+                                    
+                                    <button type="button" 
+                                    class="btn-edit-part js-input-required-btn"
+                                    data-id="{{ $parts->id }}"
+                                    data-receipt = "{{$parts->ticket_receipt}}"
+                                    data-status ="{{ $parts->status }}"
+                                    data-part_request="{{ $parts->part_request }}"
+                                    data-asset_tag="{{ $parts->loan_unit_asset_tag }}"
+                                    data-serial_number="{{ $parts->loan_unit_serial_number }}"
+                                    data-ct_loaned="{{ $parts->ct_loaned }}"
+                                    data-new_ct_return="{{ $parts->new_ct_return }}"
+                                    data-original="{{ $parts->original }}"
+                                    data-start_date="{{ $parts->start_date }}"
+                                    data-end_date="{{ $parts->end_date }}"
+                                    data-note="{{ $parts->note }}"
+                                    data-target="edit-loan-unit-part-details"
+                                    ><i class="ti-pencil"></i></button>
+                                    
+                                @endif
 
-                @foreach($ticket->parts_details as $parts)
-                <tr>
-                    <td>
-                        <div class="d-flex justify-content-center align-items-center gap-2 flex-row">
-                            @if(($parts->status == '1' && $ticket->user_id == auth()->user()->id && ($ticket->status == '1' || $ticket->status == '2')) || (auth()->user()->hasRole('ROLE_SUPER_ADMIN') || auth()->user()->hasRole('ROLE_LOAN_UNIT_ADMIN')))
-                                
-                                <button type="button" 
-                                class="btn-edit-part js-input-required-btn"
-                                data-id="{{ $parts->id }}"
-                                data-receipt = "{{$parts->ticket_receipt}}"
-                                data-status ="{{ $parts->status }}"
-                                data-part_request="{{ $parts->part_request }}"
-                                data-asset_tag="{{ $parts->loan_unit_asset_tag }}"
-                                data-serial_number="{{ $parts->loan_unit_serial_number }}"
-                                data-ct_loaned="{{ $parts->ct_loaned }}"
-                                data-new_ct_return="{{ $parts->new_ct_return }}"
-                                data-original="{{ $parts->original }}"
-                                data-start_date="{{ $parts->start_date }}"
-                                data-end_date="{{ $parts->end_date }}"
-                                data-note="{{ $parts->note }}"
-                                data-target="edit-loan-unit-part-details"
-                                ><i class="ti-pencil"></i></button>
-                                
-                            @endif
+                                @if((auth()->user()->hasRole('ROLE_SUPER_ADMIN') || auth()->user()->hasRole('ROLE_LOAN_UNIT_ADMIN')) && $parts->status == '1' && ($ticket->status == '1' || $ticket->status == '2'))
+                                    
+                                    <button type="button" class="issue-loan-unit-part-btn js-input-required-btn" data-target="issue-loan-unit-part" data-id="{{ $parts->id }}"><i class="ti-hand-point-right"></i></button>
+                                    
+                                @endif
 
-                            @if((auth()->user()->hasRole('ROLE_SUPER_ADMIN') || auth()->user()->hasRole('ROLE_LOAN_UNIT_ADMIN')) && $parts->status == '1' && ($ticket->status == '1' || $ticket->status == '2'))
-                                
-                                <button type="button" class="issue-loan-unit-part-btn js-input-required-btn" data-target="issue-loan-unit-part" data-id="{{ $parts->id }}"><i class="ti-hand-point-right"></i></button>
-                                
-                            @endif
+                                @if((auth()->user()->hasRole('ROLE_SUPER_ADMIN') || auth()->user()->hasRole('ROLE_LOAN_UNIT_ADMIN')) && $parts->status == '2' && ($ticket->status == '1' || $ticket->status == '2'))
+                                    
+                                    <button type="button" class="return-loan-unit-part-btn js-input-required-btn" data-target="return-loan-unit-part" data-id="{{ $parts->id }}"><i class="ti-check"></i></button>
+                                    
+                                @endif
 
-                            @if((auth()->user()->hasRole('ROLE_SUPER_ADMIN') || auth()->user()->hasRole('ROLE_LOAN_UNIT_ADMIN')) && $parts->status == '2' && ($ticket->status == '1' || $ticket->status == '2'))
-                                
-                                <button type="button" class="return-loan-unit-part-btn js-input-required-btn" data-target="return-loan-unit-part" data-id="{{ $parts->id }}"><i class="ti-check"></i></button>
-                                
-                            @endif
+                                @if((auth()->user()->hasRole('ROLE_SUPER_ADMIN') || auth()->user()->hasRole('ROLE_LOAN_UNIT_ADMIN')) && ($parts->status == '1'))
+                                    <form class="js-input-required-btn" data-target="cancel-loan-unit-part" id="cancel-loan-unit-part" method="PATCH" action="{{ route('cancel-loan-unit-part', $parts->id ) }}">
+                                        <button type="submit" class="cancel-loan-unit-part-btn" ><i class="ti-close"></i></button>
+                                    </form>
+                                @endif
+                            </div>
 
-                            @if((auth()->user()->hasRole('ROLE_SUPER_ADMIN') || auth()->user()->hasRole('ROLE_LOAN_UNIT_ADMIN')) && ($parts->status == '1'))
-                                <form class="js-input-required-btn" data-target="cancel-loan-unit-part" id="cancel-loan-unit-part" method="PATCH" action="{{ route('cancel-loan-unit-part', $parts->id ) }}">
-                                    <button type="submit" class="cancel-loan-unit-part-btn" ><i class="ti-close"></i></button>
-                                </form>
-                            @endif
-                        </div>
+                            
+                            
 
+                            
+                        </td>
+                        <td>{{$parts->part_request}}</td>
+                        <td>
+                            <span class="ticket-status {{ $parts->status_data['class'] }}">
+                                {{ $parts->status_data['text'] }}
+                            </span>
+                        </td>
                         
+                        <td>{{$parts->loan_unit_asset_tag}}</td>
+                        <td>{{$parts->loan_unit_serial_number}}</td>
+                        <td>{{$parts->ct_loaned}}</td>
+                        <td>{{$parts->new_ct_return}}</td>
+                        <td>
+                            <span class="ticket-status {{ $parts->original_data['class'] }}">
+                                {{ $parts->original_data['text'] }}
+                            </span>
+                        </td>
                         
-
-                        
-                    </td>
-                    <td>{{$parts->part_request}}</td>
-                    <td>
-                        <span class="ticket-status {{ $parts->status_data['class'] }}">
-                            {{ $parts->status_data['text'] }}
-                        </span>
-                    </td>
-                    
-                    <td>{{$parts->loan_unit_asset_tag}}</td>
-                    <td>{{$parts->loan_unit_serial_number}}</td>
-                    <td>{{$parts->ct_loaned}}</td>
-                    <td>{{$parts->new_ct_return}}</td>
-                    <td>
-                        <span class="ticket-status {{ $parts->original_data['class'] }}">
-                            {{ $parts->original_data['text'] }}
-                        </span>
-                    </td>
-                    
-                    <td>{{$parts->start_date}}</td>
-                    <td>{{$parts->end_date}}</td>
-                    <td>{{$parts->note}}</td>
+                        <td>{{$parts->start_date}}</td>
+                        <td>{{$parts->end_date}}</td>
+                        <td>{{$parts->note}}</td>
 
 
-                </tr>
-                @endforeach
+                    </tr>
+                    @endforeach
+                </tbody>
             </table>
         </div>
 
@@ -365,12 +370,13 @@
                 <label>Note</label>
                 <input type="text" class="ticket-form-body-input" name="note" value="" id="edit-note">
 
-                <x-slot:footer>
-                    <button class="ticket-form-body-input" type="submit">Edit</button> 
-                </x-slot:footer>
+                
 
             @endif
-
+            
+            <x-slot:footer>
+                <button class="ticket-form-body-input" type="submit">Edit</button> 
+            </x-slot:footer>
             
         </x-common-ticket-form>
 

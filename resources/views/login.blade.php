@@ -62,20 +62,20 @@
                         <!-- Danh sách thông báo -->
                         <div class="updates-list flex-grow-1 overflow-auto pe-2">
                             <div class="update-item mb-3 pb-2 border-bottom">
-                                <span class="badge bg-primary mb-1">v1.2</span>
-                                <small class="text-muted float-end">23/09/2026</small>
+                                <span class="badge bg-primary mb-1">v1.3</span>
+                                <small class="text-muted float-end">13/12/2026</small>
                                 <h6 class="mb-1 fw-bold text-dark">Cập nhật hệ thống</h6>
                                 <ul class="text-muted small mb-0 ps-3">
-                                    <li>Thêm vào 4 hạng mục: Kho Spectre - Crown, kho HPS, biên bản nghiệm thu cho partner onsite & hủy hàng</li>
-                                    <li>Thay đổi logic tự cancel ticket mượn part từ 21 ngày xuống 5 ngày</li>
-                                    <li>Đồng bộ lịch sử xuất máy/part của kho Crown & Spectre với hạng mục 4</li>
-                                    <li>Thay đổi process Invoice Exceptional đối với người log thuộc team CC</li>
+                                    <li>Điều chỉnh font chữ về font HPForma</li>
+                                    <li>Thêm vào tính năng đồng bộ hóa lịch sử xuất kho & ticket mượn máy/part xuống excel</li>
+                                    <li>Triển khai SSO cho phép đăng nhập vào CENTRA thông qua EEG</li>
+                                    <li>Điều chỉnh giao diện của bảng ở tất cả hạng mục</li>
+                                    <li>Triển khai thí nghiệm AI ATLAN ở subdomain</li>
                                 </ul>
                                 <h6 class="mb-1 fw-bold text-dark mt-2">Bug fixed</h6>
                                 <ul class="text-muted small mb-0 ps-3">
-                                    <li>Fix lỗi khi user gửi xác thực training bị treo hàng chờ</li>
-                                    <li>Fix lỗi khi tạo ticket xong form log ticket không bỏ animation loading</li>
-                                    <li>Fix lỗi khi phiên làm việc của user vẫn còn hiệu lực nhưng hệ thống không direct vào trang chủ</li>
+                                    <li>Fix lỗi user không nhận được thông báo khi hệ thống tự cancel ticket mượn part</li>
+                                    <li>Fix lỗi khi trigger chạy lại ticket Invoice Exceptional, thông tin vẫn qua Microsoft nhưng hệ thống báo lỗi</li>
                                 </ul>
                             </div>
                         </div>

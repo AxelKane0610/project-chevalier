@@ -121,7 +121,8 @@ html, body{
     
     /* background-image:url("/imgs/blue_vector_background.svg") ; */
     background-image:url("/imgs/christmas_background.png") ;
-    background-size:cover;
+    background-size: cover;
+    background-position: center bottom;
     
     z-index: -1;
     overflow: scroll;

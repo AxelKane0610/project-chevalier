@@ -187,23 +187,70 @@ class LoanUnitPartTicketsController extends Controller
                 '4',
                 'created ticket at'
             );
+            try {
+                $update_new_ticket_to_excel = Http::post(config('services.api_service.spectre_crown_warehouse_export_details_to_excel_url'), [
+                    'id' => $part_details->id,
+                    'ticket_id' => $ticket->id,
+                    'user_owner' => $ticket->user_owner->fullname,
+                    'ticket_receipt' => $ticket->ticket_receipt,
+                    'part_request' => $part_details->part_request,
+                    'update_type' => 1,
+                    'status' => match($part_details->status)
+                    {
+                        '1' => 'Requested',
+                        '2' => 'Borrowed, not returned yet',
+                        '3' => 'Returned',
+                        '4' => 'Canceled',
+                        '5' => 'Will not be returned',
+                        default => 'Unknown'
+                    },
+                    'loan_unit_asset_tag' => "NULL",
+                    'loan_unit_serial_number' => "NULL",
+                    'ct_loaned' => "NULL",
+                    'new_ct_return' => "NULL",
+                    'original' => "NULL",
+                    'start_date' => "NULL",
+                    'end_date' => "NULL",
+                    'created_at' => $part_details->created_at,
+                    'updated_at' => $part_details->updated_at,
+                    'note' => "NULL",
+                    
+
+                    
+                ]);
+
+                if ($update_new_ticket_to_excel->successful()) { 
+                    return response()->json([
+                        'success' => true,
+                        'message' => 'Ticket created successfully',
+                        'ticket_id' => $ticket->id,
+                        'ticket_receipt' => $ticket->ticket_receipt,
+                        'ticket_owner' => $ticket->user_owner->fullname,
+                        'status' => match($ticket->status) {
+                            '1' => 'Open',
+                            '2' => 'In Progress',
+                            '3' => 'Completed',
+                            '4' => 'Canceled',
+                            '5' => 'Checking',
+                            default => 'Unknown'
+                        },
+                        'customer_unit_info' => $ticket->customer_unit_info,
+                    ]);
+                } else {
+                    // Xử lý lỗi nếu phản hồi không thành công
+                    return response()->json([
+                        'success' => false,
+                        'message' => 'Ticket tạo thành công nhưng thông tin chưa tới được file excel do: ' .$update_new_ticket_to_excel->getMessage(),
+                    ], 500);
+                } 
+            } catch (\Exception $e) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Ticket tạo thành công nhưng thông tin chưa tới được file excel do: ' .$e->getMessage(),
+                ], 500);
+            }
+                
             
-            return response()->json([
-                'success' => true,
-                'message' => 'Ticket created successfully',
-                'ticket_id' => $ticket->id,
-                'ticket_receipt' => $ticket->ticket_receipt,
-                'ticket_owner' => $ticket->user_owner->fullname,
-                'status' => match($ticket->status) {
-                    '1' => 'Open',
-                    '2' => 'In Progress',
-                    '3' => 'Completed',
-                    '4' => 'Canceled',
-                    '5' => 'Checking',
-                    default => 'Unknown'
-                },
-                'customer_unit_info' => $ticket->customer_unit_info,
-            ]);
         } catch (\Exception $e) {
             return response()->json([
                 'success' => false,
@@ -390,10 +437,64 @@ class LoanUnitPartTicketsController extends Controller
                     'edited part details at'
                 );
 
-                return response()->json([
-                    'success' => true,
-                    'message' => 'Part details edited successfully',
-                ]);
+                try {
+                    $update_part_details_to_excel = Http::post(config('services.api_service.spectre_crown_warehouse_export_details_to_excel_url'), [
+                        'id' => $part->id,
+                        'ticket_id' => $ticket->id,
+                        'user_owner' => $ticket->user_owner?->fullname ?? '',
+                        'ticket_receipt' => $ticket->ticket_receipt ?? '',
+                        'part_request' => $part->part_request ?? '',
+                        'update_type' => 2,
+                        'status' => match($part->status)
+                        {
+                            '1' => 'Requested',
+                            '2' => 'Borrowed, not returned yet',
+                            '3' => 'Returned',
+                            '4' => 'Canceled',
+                            '5' => 'Will not be returned',
+                            default => 'Unknown'
+                        },
+                        'loan_unit_asset_tag' => $part->loan_unit_asset_tag ?? '',
+                        'loan_unit_serial_number' => $part->loan_unit_serial_number ?? '',
+                        'ct_loaned' => $part->ct_loaned ?? '',
+                        'new_ct_return' => $part->new_ct_return ?? '',
+                        'original' => match($part->original)
+                        {
+                            '1' => 'Crown',
+                            '2' => 'Spectre',
+                            '3' => 'T1 (FPT, DGW, Elite)',
+                            default => 'Unknown'
+                        },
+                        'start_date' => $part->start_date ?? '',
+                        'end_date' => $part->end_date ?? '',
+                        'created_at' => $part->created_at ?? '',
+                        'updated_at' => $part->updated_at ?? '',
+                        'note' => $part->note ?? '',
+                        
+
+                        
+                    ]);
+
+                    if ($update_part_details_to_excel->successful()) { 
+                        return response()->json([
+                            'success' => true,
+                            'message' => 'Part details edited successfully',
+                        ]);
+                    } else {
+                        // Xử lý lỗi nếu phản hồi không thành công
+                        return response()->json([
+                            'success' => false,
+                            'message' => 'Part edit thành công nhưng thông tin chưa tới được file excel do: ' .$update_part_details_to_excel->getMessage(),
+                        ], 500);
+                    } 
+                } catch (\Exception $e) {
+                    return response()->json([
+                        'success' => false,
+                        'message' => 'Part edit thành công nhưng thông tin chưa tới được file excel do: ' .$e->getMessage(),
+                    ], 500);
+                }
+
+                
             }
         } catch (\Exception $e) {
             return response()->json([
@@ -444,10 +545,62 @@ class LoanUnitPartTicketsController extends Controller
                     'issued part at'
                 );
 
-                return response()->json([
-                    'success' => true,
-                    'message' => 'Part issued successfully',
-                ]);
+                try {
+                    $update_part_details_to_excel = Http::post(config('services.api_service.spectre_crown_warehouse_export_details_to_excel_url'), [
+                        'id' => $part->id,
+                        'ticket_id' => $ticket->id,
+                        'user_owner' => $ticket->user_owner?->fullname ?? '',
+                        'ticket_receipt' => $ticket->ticket_receipt ?? '',
+                        'part_request' => $part->part_request ?? '',
+                        'update_type' => 2,
+                        'status' => match($part->status)
+                        {
+                            '1' => 'Requested',
+                            '2' => 'Borrowed, not returned yet',
+                            '3' => 'Returned',
+                            '4' => 'Canceled',
+                            '5' => 'Will not be returned',
+                            default => 'Unknown'
+                        },
+                        'loan_unit_asset_tag' => $part->loan_unit_asset_tag ?? '',
+                        'loan_unit_serial_number' => $part->loan_unit_serial_number ?? '',
+                        'ct_loaned' => $part->ct_loaned ?? '',
+                        'new_ct_return' => $part->new_ct_return ?? '',
+                        'original' => match($part->original)
+                        {
+                            '1' => 'Crown',
+                            '2' => 'Spectre',
+                            '3' => 'T1 (FPT, DGW, Elite)',
+                            default => 'Unknown'
+                        },
+                        'start_date' => $part->start_date ?? '',
+                        'end_date' => $part->end_date ?? '',
+                        'created_at' => $part->created_at ?? '',
+                        'updated_at' => $part->updated_at ?? '',
+                        'note' => $part->note ?? '',
+                        
+
+                        
+                    ]);
+
+                    if ($update_part_details_to_excel->successful()) { 
+                        return response()->json([
+                            'success' => true,
+                            'message' => 'Part issued successfully',
+                        ]);
+                    } else {
+                        // Xử lý lỗi nếu phản hồi không thành công
+                        return response()->json([
+                            'success' => false,
+                            'message' => 'Part issued thành công nhưng thông tin chưa tới được file excel do: ' .$update_part_details_to_excel->getMessage(),
+                        ], 500);
+                    } 
+                } catch (\Exception $e) {
+                    return response()->json([
+                        'success' => false,
+                        'message' => 'Part issued thành công nhưng thông tin chưa tới được file excel do: ' .$e->getMessage(),
+                    ], 500);
+                }
 
 
             }
@@ -531,10 +684,62 @@ class LoanUnitPartTicketsController extends Controller
                     'confirm part returned at'
                 );
 
-                return response()->json([
-                    'success' => true,
-                    'message' => 'Part confirm returned successfully',
-                ]);
+                try {
+                    $update_part_details_to_excel = Http::post(config('services.api_service.spectre_crown_warehouse_export_details_to_excel_url'), [
+                        'id' => $part->id,
+                        'ticket_id' => $ticket->id,
+                        'user_owner' => $ticket->user_owner?->fullname ?? '',
+                        'ticket_receipt' => $ticket->ticket_receipt ?? '',
+                        'part_request' => $part->part_request ?? '',
+                        'update_type' => 2,
+                        'status' => match($part->status)
+                        {
+                            '1' => 'Requested',
+                            '2' => 'Borrowed, not returned yet',
+                            '3' => 'Returned',
+                            '4' => 'Canceled',
+                            '5' => 'Will not be returned',
+                            default => 'Unknown'
+                        },
+                        'loan_unit_asset_tag' => $part->loan_unit_asset_tag ?? '',
+                        'loan_unit_serial_number' => $part->loan_unit_serial_number ?? '',
+                        'ct_loaned' => $part->ct_loaned ?? '',
+                        'new_ct_return' => $part->new_ct_return ?? '',
+                        'original' => match($part->original)
+                        {
+                            '1' => 'Crown',
+                            '2' => 'Spectre',
+                            '3' => 'T1 (FPT, DGW, Elite)',
+                            default => 'Unknown'
+                        },
+                        'start_date' => $part->start_date ?? '',
+                        'end_date' => $part->end_date ?? '',
+                        'created_at' => $part->created_at ?? '',
+                        'updated_at' => $part->updated_at ?? '',
+                        'note' => $part->note ?? '',
+                        
+
+                        
+                    ]);
+
+                    if ($update_part_details_to_excel->successful()) { 
+                        return response()->json([
+                            'success' => true,
+                            'message' => 'Part confirm returned successfully',
+                        ]);
+                    } else {
+                        // Xử lý lỗi nếu phản hồi không thành công
+                        return response()->json([
+                            'success' => false,
+                            'message' => 'Part return thành công nhưng thông tin chưa tới được file excel do: ' .$update_part_details_to_excel->getMessage(),
+                        ], 500);
+                    } 
+                } catch (\Exception $e) {
+                    return response()->json([
+                        'success' => false,
+                        'message' => 'Part return thành công nhưng thông tin chưa tới được file excel do: ' .$e->getMessage(),
+                    ], 500);
+                }
 
 
             }
@@ -549,7 +754,7 @@ class LoanUnitPartTicketsController extends Controller
     public function Close_Loan_Unit_Part_Ticket (Request $request, $id){
         try {
             $ticket = Loan_Unit_Part_Tickets_Model::with('user_owner')->findOrFail($id);
-            // Nếu part đang status 1 thì chuyển sang status 5
+            // Nếu part đang status 1 thì chuyển sang status 4 canceled
             Loan_Unit_Ticket_Parts_Details_Model::where('ticket_id', $id)
                 ->where('status', '1')
                 ->update([
@@ -663,6 +868,7 @@ class LoanUnitPartTicketsController extends Controller
         try {
             // ĐỔI THÀNH ->first() ĐỂ LẤY CHÍNH XÁC 1 ĐỐI TƯỢNG MODEL
             $part_details = Loan_Unit_Ticket_Parts_Details_Model::where('id', $id)->first();
+            $ticket = Loan_Unit_Part_Tickets_Model::where('id', $part_details->ticket_id)->first();
 
             // Kiểm tra xem ID này có tồn tại trong DB không để tránh lỗi Call to a member function on null
             if (!$part_details) {
@@ -689,10 +895,64 @@ class LoanUnitPartTicketsController extends Controller
                     'canceled part at'
                 );
 
-                return response()->json([
-                    'success' => true,
-                    'message' => 'Part canceled !',
-                ]);
+                try {
+                    $update_part_details_to_excel = Http::post(config('services.api_service.spectre_crown_warehouse_export_details_to_excel_url'), [
+                        'id' => $part_details->id,
+                        'ticket_id' => $ticket->id,
+                        'user_owner' => $ticket->user_owner?->fullname ?? '',
+                        'ticket_receipt' => $ticket->ticket_receipt ?? '',
+                        'part_request' => $part_details->part_request ?? '',
+                        'update_type' => 2,
+                        'status' => match($part_details->status)
+                        {
+                            '1' => 'Requested',
+                            '2' => 'Borrowed, not returned yet',
+                            '3' => 'Returned',
+                            '4' => 'Canceled',
+                            '5' => 'Will not be returned',
+                            default => 'Unknown'
+                        },
+                        'loan_unit_asset_tag' => $part_details->loan_unit_asset_tag ?? '',
+                        'loan_unit_serial_number' => $part_details->loan_unit_serial_number ?? '',
+                        'ct_loaned' => $part_details->ct_loaned ?? '',
+                        'new_ct_return' => $part_details->new_ct_return ?? '',
+                        'original' => match($part_details->original)
+                        {
+                            '1' => 'Crown',
+                            '2' => 'Spectre',
+                            '3' => 'T1 (FPT, DGW, Elite)',
+                            default => 'Unknown'
+                        },
+                        'start_date' => $part_details->start_date ?? '',
+                        'end_date' => $part_details->end_date ?? '',
+                        'created_at' => $part_details->created_at ?? '',
+                        'updated_at' => $part_details->updated_at ?? '',
+                        'note' => $part_details->note ?? '',
+                        
+
+                        
+                    ]);
+
+                    if ($update_part_details_to_excel->successful()) { 
+                        return response()->json([
+                            'success' => true,
+                            'message' => 'Part canceled successfully',
+                        ]);
+                    } else {
+                        // Xử lý lỗi nếu phản hồi không thành công
+                        return response()->json([
+                            'success' => false,
+                            'message' => 'Part cancel thành công nhưng thông tin chưa tới được file excel do: ' .$update_part_details_to_excel->getMessage(),
+                        ], 500);
+                    } 
+                } catch (\Exception $e) {
+                    return response()->json([
+                        'success' => false,
+                        'message' => 'Part cancel thành công nhưng thông tin chưa tới được file excel do: ' .$e->getMessage(),
+                    ], 500);
+                }
+
+                
             }
             
         } catch (\Exception $e) {
@@ -716,6 +976,11 @@ class LoanUnitPartTicketsController extends Controller
                 ->where('status', '1')
                 ->where('updated_at', '<=', $expiredDate)
                 ->get();
+            
+
+            $email_list = $tickets->pluck('user_owner.email')->toArray();//
+            $email_list = array_unique($email_list);
+            $email_list = implode(';', $email_list);
 
             foreach ($tickets as $ticket) {
 
@@ -724,7 +989,7 @@ class LoanUnitPartTicketsController extends Controller
                 $ticket->save();
 
                 // Update tất cả part details của ticket
-                Loan_Unit_Ticket_Parts_Details_Model::where('ticket_id', $ticket->id)
+                $part = Loan_Unit_Ticket_Parts_Details_Model::where('ticket_id', $ticket->id)
                     ->update([
                         'status' => '4',
                     ]);
@@ -736,14 +1001,65 @@ class LoanUnitPartTicketsController extends Controller
                     'auto canceled ticket at'
                 );
 
-                $ticket->user_email = $ticket->user_owner->email ?? 'N/A';
-                $ticket->user_name = $ticket->user_owner->fullname ?? 'N/A';
+                Http::post(config('services.api_service.spectre_crown_warehouse_export_details_to_excel_url'), [
+                    'id' => $part->id,
+                    'ticket_id' => $ticket->id,
+                    'user_owner' => $ticket->user_owner?->fullname ?? '',
+                    'ticket_receipt' => $ticket->ticket_receipt ?? '',
+                    'part_request' => $part->part_request ?? '',
+                    'update_type' => 2,
+                    'status' => match($part->status)
+                    {
+                        '1' => 'Requested',
+                        '2' => 'Borrowed, not returned yet',
+                        '3' => 'Returned',
+                        '4' => 'Canceled',
+                        '5' => 'Will not be returned',
+                        default => 'Unknown'
+                    },
+                    'loan_unit_asset_tag' => $part->loan_unit_asset_tag ?? '',
+                    'loan_unit_serial_number' => $part->loan_unit_serial_number ?? '',
+                    'ct_loaned' => $part->ct_loaned ?? '',
+                    'new_ct_return' => $part->new_ct_return ?? '',
+                    'original' => match($part->original)
+                    {
+                        '1' => 'Crown',
+                        '2' => 'Spectre',
+                        '3' => 'T1 (FPT, DGW, Elite)',
+                        default => 'Unknown'
+                    },
+                    'start_date' => $part->start_date ?? '',
+                    'end_date' => $part->end_date ?? '',
+                    'created_at' => $part->created_at ?? '',
+                    'updated_at' => $part->updated_at ?? '',
+                    'note' => $part->note ?? '',
+                    
+
+                    
+                ]);
+
+                
             }
 
             if (count($tickets) > 0){
+                $canceled_tickets = $tickets->map(function ($ticket) {
+                    $ticket_id = $ticket->id;
+                    $userName = $ticket->user_owner->fullname;
+                    $receipt = $ticket->ticket_receipt;
+                    $customer_unit_info = $ticket->customer_unit_info;
+
+                    return [
+                        'ticket_id' => $ticket_id,
+                        'user_name'   => $userName,
+                        'receipt' => $receipt,
+                        'customer_unit_info' => $customer_unit_info,
+                    ];
+                })->toArray();
+
                 return response()->json([
                     'success' => true,
-                    'tickets' => $tickets
+                    'email_list' => $email_list,
+                    'canceled_tickets' => $canceled_tickets
                 ]);
             }
         }

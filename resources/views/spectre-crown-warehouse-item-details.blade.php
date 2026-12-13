@@ -61,99 +61,99 @@
             @endif
         </x-common-header>
 
-        <div class="common-table-container">
-            <div class="table-responsive">
-                <table class="common-table">
-                    <thead>
-                        <tr>
-                            <th style="width: 7%"></th>
-                            <th style="width: 10%">User Owner</th>
-                            <th style="width: 10%">Receipt</th>
-                            <th style="width: 10%">Part Request</th>
-                            <th style="width: 10%">CT Loaned</th>
-                            <th style="width: 12%">New CT Return</th>
-                            <th style="width: 10%">Status</th>
-                            <th style="width: 7%">Start Date</th>
-                            <th style="width: 7%">End Date</th>
-                            <th style="width: 19%">Note</th>
-                        </tr>
-                    </thead>
+        <div class="table-responsive p-2">
+            
+            <table class="table table-bordered table-responsive table-hover align-middle">
+                <thead class="table-light text-center">
+                    <tr>
+                        <th></th>
+                        <th>User Owner</th>
+                        <th>Receipt</th>
+                        <th>Part Request</th>
+                        <th>CT Loaned</th>
+                        <th>New CT Return</th>
+                        <th>Status</th>
+                        <th>Start Date</th>
+                        <th>End Date</th>
+                        <th>Note</th>
+                    </tr>
+                </thead>
 
-                    <tbody>
+                <tbody class="text-center col-small">
 
-                    
-                        @foreach($item_details->loan_unit_part_tickets as $ticket)
-                        <tr>
-                            
-                            <td class="action-cell">
-                                <div class="action-buttons">
+                
+                    @foreach($item_details->loan_unit_part_tickets as $ticket)
+                    <tr>
+                        
+                        <td class="action-cell">
+                            <div class="action-buttons">
 
-                                    <button type="button"
-                                        class="btn-edit-asset-export js-input-required-btn"
-                                        data-id = "{{ $ticket->id }}"
-                                        data-target="edit-asset-export"
-                                        data-asset-tag="{{ $ticket->loan_unit_asset_tag }}"
-                                        data-user-id="{{ $ticket->user_id }}"
-                                        data-ticket-receipt="{{ $ticket->ticket_receipt }}"
-                                        data-part-request="{{ $ticket->part_request }}"
-                                        data-ct-loaned="{{ $ticket->ct_loaned }}"
-                                        data-new-ct-return="{{ $ticket->new_ct_return }}"
-                                        data-status="{{ $ticket->status }}"
-                                        data-original="{{ $ticket->original }}"
-                                        data-start-date="{{ $ticket->start_date }}"
-                                        data-end-date="{{ $ticket->end_date }}"
-                                        data-note="{{ $ticket->note }}"
-                                    >
-                                        <i class="ti-pencil"></i>
-                                    </button>
+                                <button type="button"
+                                    class="btn-edit-asset-export js-input-required-btn"
+                                    data-id = "{{ $ticket->id }}"
+                                    data-target="edit-asset-export"
+                                    data-asset-tag="{{ $ticket->loan_unit_asset_tag }}"
+                                    data-user-id="{{ $ticket->user_id }}"
+                                    data-ticket-receipt="{{ $ticket->ticket_receipt }}"
+                                    data-part-request="{{ $ticket->part_request }}"
+                                    data-ct-loaned="{{ $ticket->ct_loaned }}"
+                                    data-new-ct-return="{{ $ticket->new_ct_return }}"
+                                    data-status="{{ $ticket->status }}"
+                                    data-original="{{ $ticket->original }}"
+                                    data-start-date="{{ $ticket->start_date }}"
+                                    data-end-date="{{ $ticket->end_date }}"
+                                    data-note="{{ $ticket->note }}"
+                                >
+                                    <i class="ti-pencil"></i>
+                                </button>
 
-                                    @if($ticket->ticket_id != null)
-                                        <a href="/loan-unit-part-ticket-details/{{ $ticket->ticket_id }}">
-                                            <button><i class="ti-arrow-right"></i></button>
-                                        </a>
-                                    @endif
+                                @if($ticket->ticket_id != null)
+                                    <a href="/loan-unit-part-ticket-details/{{ $ticket->ticket_id }}">
+                                        <button><i class="ti-arrow-right"></i></button>
+                                    </a>
+                                @endif
 
-                                </div>
-                            </td>
-                            
-                            <td>{{$ticket->user_owner->fullname ?? 'N/A'}}</td>
-                            <td>{{$ticket->ticket_receipt}}</td>
-                            <td>{{$ticket->part_request}}</td>
-                            <td>{{$ticket->ct_loaned}}</td>
-                            <td>{{$ticket->new_ct_return}}</td>
-                            <td>
-                                @switch($ticket->status)
-                                    @case('1')
-                                        Requested
-                                        @break
+                            </div>
+                        </td>
+                        
+                        <td>{{$ticket->user_owner->fullname ?? 'N/A'}}</td>
+                        <td>{{$ticket->ticket_receipt}}</td>
+                        <td>{{$ticket->part_request}}</td>
+                        <td>{{$ticket->ct_loaned}}</td>
+                        <td>{{$ticket->new_ct_return}}</td>
+                        <td>
+                            @switch($ticket->status)
+                                @case('1')
+                                    Requested
+                                    @break
 
-                                    @case('2')
-                                        Borrowed, not returned yet
-                                        @break
+                                @case('2')
+                                    Borrowed, not returned yet
+                                    @break
 
-                                    @case('3')
-                                        Returned
-                                        @break
+                                @case('3')
+                                    Returned
+                                    @break
 
-                                    @case('4')
-                                        Returned
-                                        @break
+                                @case('4')
+                                    Returned
+                                    @break
 
-                                    @default
-                                        Unknown
-                                @endswitch
+                                @default
+                                    Unknown
+                            @endswitch
 
-                            </td>
-                            <td>{{$ticket->start_date}}</td>
-                            <td>{{$ticket->end_date}}</td>
-                            <td>{{$ticket->note}}</td>
+                        </td>
+                        <td>{{$ticket->start_date}}</td>
+                        <td>{{$ticket->end_date}}</td>
+                        <td>{{$ticket->note}}</td>
 
-                            
-                        </tr>
-                        @endforeach
-                    </tbody>
-                </table>
-            </div>
+                        
+                    </tr>
+                    @endforeach
+                </tbody>
+            </table>
+            
         </div>
 
         <div class="container-fluid px-4 py-4">

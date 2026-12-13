@@ -75,88 +75,88 @@
         </x-common-header>
 
         
-            <div class="table-responsive p-2">
-                <table class="table table-bordered table-responsive table-hover align-middle">
-                    <thead class="table-light text-center">
+        <div class="table-responsive p-2">
+            <table class="table table-bordered table-responsive table-hover align-middle">
+                <thead class="table-light text-center">
+                    <tr>
+                        <th></th>
+                        <th>HPS Receipt</th>
+                        <th>CE Owner</th>
+                        <th>Program Support</th>
+                        <th>Export Serial Number</th>
+                        <th>Export Model</th>
+                        <th>Export Site</th>
+                        <th>Người xuất máy</th>
+                        <th>SN nhập lại</th>
+                        <th>Model nhập lại</th>
+                        <th>Site nhập lại</th>
+                        <th>Người thu hồi</th>
+                        <th>Trạng thái máy nhập lại</th>
+                        <th>Notes</th>
+                    </tr>
+                </thead>
+
+                <tbody class="text-center col-small">
+
+                
+                    @foreach($item_details->export_details as $details)
+                        
                         <tr>
-                            <th></th>
-                            <th>HPS Receipt</th>
-                            <th>CE Owner</th>
-                            <th>Program Support</th>
-                            <th>Export Serial Number</th>
-                            <th>Export Model</th>
-                            <th>Export Site</th>
-                            <th>Người xuất máy</th>
-                            <th>SN nhập lại</th>
-                            <th>Model nhập lại</th>
-                            <th>Site nhập lại</th>
-                            <th>Người thu hồi</th>
-                            <th>Trạng thái máy nhập lại</th>
-                            <th>Notes</th>
+                            <td>
+                                <i class="ti-angle-double-right"></i>
+                            </td>
+                            <td>{{ $details->hps_receipt }}</td>
+                            <td>{{ $details->ceOwner?->fullname ?? '' }}</td>
+                            <td>{{ match ( $details->program_support) {
+                                '1' => 'FB30',
+                                '2' => 'Handover',
+                                '3' => 'Luân chuyển nội bộ',
+                                '4' => 'Sàn số serial',
+                                '5' => 'WUE',
+                                '6' => 'Xuất mượn',
+
+                                default => '',
+                            } }}</td>
+                            <td>{{ $details->export_serial_number }}</td>
+                            <td>{{ $details->export_model }}</td>
+                            <td>
+                                {{ match ( $details->export_site) {
+                                '1' => 'HCM',
+                                '2' => 'HN',
+                                '3' => 'DN',
+                                '4' => 'CT',
+                                default => '',
+                            } }}
+                            </td>
+                            <td>{{ $details->user_owner_export->fullname ?? '' }}</td>
+                            <td>{{ $details->re_import_serial_number }}</td>
+                            <td>{{ $details->re_import_model }}</td>
+                            <td>{{ match ( $details->re_import_site) {
+                                '1' => 'HCM',
+                                '2' => 'HN',
+                                '3' => 'DN',
+                                '4' => 'CT',
+                                default => '',
+                            } }}</td>
+                            <td>{{ $details->user_owner_re_import->fullname ?? '' }}</td>
+
+                            <td>{{ match ($details->re_import_status) {
+                                '1' => 'New',
+                                '2' => 'Good',
+                                '3' => 'DOA',
+                                '4' => 'Not good',
+                                '5' => 'Scrap',
+
+                                default => '',
+                            } }}</td>
+
+                            <td>{{$details->note}}</td>
+
                         </tr>
-                    </thead>
-
-                    <tbody class="text-center col-small">
-
-                    
-                        @foreach($item_details->export_details as $details)
-                            
-                            <tr>
-                                <td>
-                                    <i class="ti-angle-double-right"></i>
-                                </td>
-                                <td>{{ $details->hps_receipt }}</td>
-                                <td>{{ $details->ceOwner?->fullname ?? '' }}</td>
-                                <td>{{ match ( $details->program_support) {
-                                    '1' => 'FB30',
-                                    '2' => 'Handover',
-                                    '3' => 'Luân chuyển nội bộ',
-                                    '4' => 'Sàn số serial',
-                                    '5' => 'WUE',
-                                    '6' => 'Xuất mượn',
-
-                                    default => '',
-                                } }}</td>
-                                <td>{{ $details->export_serial_number }}</td>
-                                <td>{{ $details->export_model }}</td>
-                                <td>
-                                    {{ match ( $details->export_site) {
-                                    '1' => 'HCM',
-                                    '2' => 'HN',
-                                    '3' => 'DN',
-                                    '4' => 'CT',
-                                    default => '',
-                                } }}
-                                </td>
-                                <td>{{ $details->user_owner_export->fullname ?? '' }}</td>
-                                <td>{{ $details->re_import_serial_number }}</td>
-                                <td>{{ $details->re_import_model }}</td>
-                                <td>{{ match ( $details->re_import_site) {
-                                    '1' => 'HCM',
-                                    '2' => 'HN',
-                                    '3' => 'DN',
-                                    '4' => 'CT',
-                                    default => '',
-                                } }}</td>
-                                <td>{{ $details->user_owner_re_import->fullname ?? '' }}</td>
-
-                                <td>{{ match ($details->re_import_status) {
-                                    '1' => 'New',
-                                    '2' => 'Good',
-                                    '3' => 'DOA',
-                                    '4' => 'Not good',
-                                    '5' => 'Scrap',
-
-                                    default => '',
-                                } }}</td>
-
-                                <td>{{$details->note}}</td>
-
-                            </tr>
-                        @endforeach
-                    </tbody>
-                </table>
-            </div>
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
         
 
 

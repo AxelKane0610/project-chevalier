@@ -54,6 +54,7 @@ return [
         'send_approve_scrap_ticket_url' => env('API_POWER_AUTOMATE_CREATE_SCRAP_REQUEST'),
         'hps_export_request_url' => env('API_POWER_AUTOMATE_HPS_EXPORT_REQUEST'),
         'jwt_secret_key' => env('JWT_SECRET_KEY'),
+        'spectre_crown_warehouse_export_details_to_excel_url' => env('API_POWER_AUTOMATE_SPECTRE_CROWN_EXPORT_DETAILS')
     ],
 
 ];
