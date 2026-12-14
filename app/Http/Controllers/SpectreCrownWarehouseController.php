@@ -449,7 +449,8 @@ class SpectreCrownWarehouseController extends Controller
             $ticket_info_input['note'] = strip_tags($ticket_info_input['note']);
 
             $part_details = Loan_Unit_Ticket_Parts_Details_Model::create($ticket_info_input);
-
+            
+            
             tracking_info_service::add(
                 $item_details->id, 
                 auth()->id(), 
@@ -457,10 +458,62 @@ class SpectreCrownWarehouseController extends Controller
                 'exported asset at'
             );
 
-            return response()->json([
-                'success' => true,
-                'message' => 'Asset exported successfully',
-            ]);
+            try {
+                $update_new_ticket_to_excel = Http::post(config('services.api_service.spectre_crown_warehouse_export_details_to_excel_url'), [
+                    'id' => $part_details->id,
+                    'ticket_id' => "NULL",
+                    'user_owner' => $part_details->user_owner?->fullname ?? '',
+                    'ticket_receipt' => $part_details->ticket_receipt ?? '',
+                    'part_request' => $part_details->part_request ?? '',
+                    'update_type' => 1,
+                    'status' => match($part_details->status)
+                    {
+                        '1' => 'Requested',
+                        '2' => 'Borrowed, not returned yet',
+                        '3' => 'Returned',
+                        '4' => 'Canceled',
+                        '5' => 'Will not be returned',
+                        default => 'Unknown'
+                    },
+                    'loan_unit_asset_tag' => $part_details->loan_unit_asset_tag ?? '',
+                    'loan_unit_serial_number' => $item_details->serial_number ?? '', 
+                    'ct_loaned' => $part_details->ct_loaned ?? '',
+                    'new_ct_return' => "NULL",
+                    'original' => match($part_details->original)
+                    {
+                        '1' => 'Crown',
+                        '2' => 'Spectre',
+                        '3' => 'T1 (FPT, DGW, Elite)',
+                        default => 'Unknown'
+                    },
+                    'start_date' => $part_details->start_date ?? '',
+                    'end_date' => "NULL",
+                    'created_at' => $part_details->created_at ?? '',
+                    'updated_at' => $part_details->updated_at ?? '',
+                    'note' => $part_details->note ?? '',
+                    
+
+                    
+                ]);
+
+                if ($update_new_ticket_to_excel->successful()) { 
+                    return response()->json([
+                        'success' => true,
+                        'message' => 'Asset exported successfully',
+                    ]);
+                } else {
+                    // Xử lý lỗi nếu phản hồi không thành công
+                    return response()->json([
+                        'success' => false,
+                        'message' => 'Xuất kho thành công nhưng thông tin không tới được file excel do: ' .$update_new_ticket_to_excel->getMessage(),
+                    ], 500);
+                } 
+            } catch (\Exception $e) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Xuất kho thành công nhưng thông tin không tới được file excel do: ' .$e->getMessage(),
+                ], 500);
+            }
             
         } catch (\Exception $e) {
             return response()->json([
@@ -500,10 +553,63 @@ class SpectreCrownWarehouseController extends Controller
 
             $ticket->update($validate_data);
 
-            return response()->json([
-                'success' => true,
-                'message' => 'Edited successfully',
-            ]);
+            try {
+                $update_export_details_to_excel = Http::post(config('services.api_service.spectre_crown_warehouse_export_details_to_excel_url'), [
+                    'id' => $ticket->id,
+                    'ticket_id' => $ticket->ticket_id ?? '',
+                    'user_owner' => $ticket->user_owner?->fullname ?? '',
+                    'ticket_receipt' => $ticket->ticket_receipt ?? '',
+                    'part_request' => $ticket->part_request ?? '',
+                    'update_type' => 2,
+                    'status' => match($ticket->status)
+                    {
+                        '1' => 'Requested',
+                        '2' => 'Borrowed, not returned yet',
+                        '3' => 'Returned',
+                        '4' => 'Canceled',
+                        '5' => 'Will not be returned',
+                        default => 'Unknown'
+                    },
+                    'loan_unit_asset_tag' => $ticket->loan_unit_asset_tag ?? '',
+                    'loan_unit_serial_number' => $ticket->serial_number ?? '', 
+                    'ct_loaned' => $ticket->ct_loaned ?? '',
+                    'new_ct_return' => $ticket->new_ct_return ?? '',
+                    'original' => match($ticket->original)
+                    {
+                        '1' => 'Crown',
+                        '2' => 'Spectre',
+                        '3' => 'T1 (FPT, DGW, Elite)',
+                        default => 'Unknown'
+                    },
+                    'start_date' => $ticket->start_date ?? '',
+                    'end_date' => $ticket->end_date ?? '',
+                    'created_at' => $ticket->created_at ?? '',
+                    'updated_at' => $ticket->updated_at ?? '',
+                    'note' => $ticket->note ?? '',
+                    
+
+                    
+                ]);
+
+                if ($update_export_details_to_excel->successful()) { 
+                    return response()->json([
+                        'success' => true,
+                        'message' => 'Edited successfully',
+                    ]);
+                } else {
+                    // Xử lý lỗi nếu phản hồi không thành công
+                    return response()->json([
+                        'success' => false,
+                        'message' => 'Edit thành công nhưng thông tin không tới được file excel do: ' .$update_export_details_to_excel->getMessage(),
+                    ], 500);
+                } 
+            } catch (\Exception $e) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Edit thành công nhưng thông tin không tới được file excel do: ' .$e->getMessage(),
+                ], 500);
+            }
+            
 
 
         } catch (\Exception $e) {

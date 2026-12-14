@@ -632,7 +632,7 @@ class LoanUnitPartTicketsController extends Controller
                 $validate_data['part_request'] = strip_tags($validate_data['part_request']);
                 $validate_data['status'] = '1';
 
-                Loan_Unit_Ticket_Parts_Details_Model::create($validate_data);
+                $part = Loan_Unit_Ticket_Parts_Details_Model::create($validate_data);
 
                 tracking_info_service::add(
                     $ticket->id,
@@ -641,16 +641,64 @@ class LoanUnitPartTicketsController extends Controller
                     'add another part at'
                 );
 
-                return response()->json([
-                    'success' => true,
-                    'message' => 'Part added successfully',
-                ]);
+                try {
+                    $update_new_part_to_excel = Http::post(config('services.api_service.spectre_crown_warehouse_export_details_to_excel_url'), [
+                        'id' => $part->id,
+                        'ticket_id' => $ticket->id,
+                        'user_owner' => $ticket->user_owner->fullname,
+                        'ticket_receipt' => $ticket->ticket_receipt,
+                        'part_request' => $part->part_request,
+                        'update_type' => 1,
+                        'status' => match($part->status)
+                        {
+                            '1' => 'Requested',
+                            '2' => 'Borrowed, not returned yet',
+                            '3' => 'Returned',
+                            '4' => 'Canceled',
+                            '5' => 'Will not be returned',
+                            default => 'Unknown'
+                        },
+                        'loan_unit_asset_tag' => "NULL",
+                        'loan_unit_serial_number' => "NULL",
+                        'ct_loaned' => "NULL",
+                        'new_ct_return' => "NULL",
+                        'original' => "NULL",
+                        'start_date' => "NULL",
+                        'end_date' => "NULL",
+                        'created_at' => $part->created_at,
+                        'updated_at' => $part->updated_at,
+                        'note' => "NULL",
+                        
+
+                        
+                    ]);
+
+                    if ($update_new_part_to_excel->successful()) { 
+                        return response()->json([
+                            'success' => true,
+                            'message' => 'Part added successfully',
+                        ]);
+                    } else {
+                        // Xử lý lỗi nếu phản hồi không thành công
+                        return response()->json([
+                            'success' => false,
+                            'message' => 'Part add thêm thành công nhưng thông tin chưa tới được file excel do: ' .$update_new_part_to_excel->getMessage(),
+                        ], 500);
+                    } 
+                } catch (\Exception $e) {
+                    return response()->json([
+                        'success' => false,
+                        'message' => 'Failed to add part due to: ' .$e->getMessage(),
+                    ], 500);
+                }
+
+                
 
             }
         } catch (\Exception $e) {
             return response()->json([
                 'success' => false,
-                'message' => 'Failed to edit part detail due to ' .$e->getMessage(),
+                'message' => 'Failed to add part due to ' .$e->getMessage(),
             ], 500);
         }
     }
