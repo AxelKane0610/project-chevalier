@@ -552,6 +552,7 @@ class SpectreCrownWarehouseController extends Controller
             $ticket = Loan_Unit_Ticket_Parts_Details_Model::with('user_owner')->findOrFail($id);
 
             $ticket->update($validate_data);
+            $ticket->load('user_owner');
 
             try {
                 $update_export_details_to_excel = Http::post(config('services.api_service.spectre_crown_warehouse_export_details_to_excel_url'), [

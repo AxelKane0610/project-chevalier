@@ -25,7 +25,7 @@
             @foreach($tickets_def_part_pending as $date => $group)
 
                 <tr class="table-secondary">
-                    <td colspan="10">
+                    <td colspan="8">
                         ▼ Hạn trả def cho kho:
                         {{ \Carbon\Carbon::parse($date)->format('d/m/Y') }}
                         ({{ count($group) }})
