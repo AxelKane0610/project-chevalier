@@ -240,7 +240,7 @@ class LoanUnitPartTicketsController extends Controller
                     // Xử lý lỗi nếu phản hồi không thành công
                     return response()->json([
                         'success' => false,
-                        'message' => 'Ticket tạo thành công nhưng thông tin chưa tới được file excel do: ' .$update_new_ticket_to_excel->getMessage(),
+                        'message' => 'Ticket tạo thành công nhưng thông tin chưa tới được file excel do: ' .$update_new_ticket_to_excel->body(),
                     ], 500);
                 } 
             } catch (\Exception $e) {
@@ -484,7 +484,7 @@ class LoanUnitPartTicketsController extends Controller
                         // Xử lý lỗi nếu phản hồi không thành công
                         return response()->json([
                             'success' => false,
-                            'message' => 'Part edit thành công nhưng thông tin chưa tới được file excel do: ' .$update_part_details_to_excel->getMessage(),
+                            'message' => 'Part edit thành công nhưng thông tin chưa tới được file excel do: ' .$update_part_details_to_excel->body(),
                         ], 500);
                     } 
                 } catch (\Exception $e) {
@@ -592,7 +592,7 @@ class LoanUnitPartTicketsController extends Controller
                         // Xử lý lỗi nếu phản hồi không thành công
                         return response()->json([
                             'success' => false,
-                            'message' => 'Part issued thành công nhưng thông tin chưa tới được file excel do: ' .$update_part_details_to_excel->getMessage(),
+                            'message' => 'Part issued thành công nhưng thông tin chưa tới được file excel do: ' .$update_part_details_to_excel->body(),
                         ], 500);
                     } 
                 } catch (\Exception $e) {
@@ -682,7 +682,7 @@ class LoanUnitPartTicketsController extends Controller
                         // Xử lý lỗi nếu phản hồi không thành công
                         return response()->json([
                             'success' => false,
-                            'message' => 'Part add thêm thành công nhưng thông tin chưa tới được file excel do: ' .$update_new_part_to_excel->getMessage(),
+                            'message' => 'Part add thêm thành công nhưng thông tin chưa tới được file excel do: ' .$update_new_part_to_excel->body(),
                         ], 500);
                     } 
                 } catch (\Exception $e) {
@@ -779,7 +779,7 @@ class LoanUnitPartTicketsController extends Controller
                         // Xử lý lỗi nếu phản hồi không thành công
                         return response()->json([
                             'success' => false,
-                            'message' => 'Part return thành công nhưng thông tin chưa tới được file excel do: ' .$update_part_details_to_excel->getMessage(),
+                            'message' => 'Part return thành công nhưng thông tin chưa tới được file excel do: ' .$update_part_details_to_excel->body(),
                         ], 500);
                     } 
                 } catch (\Exception $e) {
@@ -990,7 +990,7 @@ class LoanUnitPartTicketsController extends Controller
                         // Xử lý lỗi nếu phản hồi không thành công
                         return response()->json([
                             'success' => false,
-                            'message' => 'Part cancel thành công nhưng thông tin chưa tới được file excel do: ' .$update_part_details_to_excel->getMessage(),
+                            'message' => 'Part cancel thành công nhưng thông tin chưa tới được file excel do: ' .$update_part_details_to_excel->body(),
                         ], 500);
                     } 
                 } catch (\Exception $e) {

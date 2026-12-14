@@ -505,7 +505,7 @@ class SpectreCrownWarehouseController extends Controller
                     // Xử lý lỗi nếu phản hồi không thành công
                     return response()->json([
                         'success' => false,
-                        'message' => 'Xuất kho thành công nhưng thông tin không tới được file excel do: ' .$update_new_ticket_to_excel->getMessage(),
+                        'message' => 'Xuất kho thành công nhưng thông tin không tới được file excel do: ' .$update_new_ticket_to_excel->body(),
                     ], 500);
                 } 
             } catch (\Exception $e) {
@@ -600,7 +600,7 @@ class SpectreCrownWarehouseController extends Controller
                     // Xử lý lỗi nếu phản hồi không thành công
                     return response()->json([
                         'success' => false,
-                        'message' => 'Edit thành công nhưng thông tin không tới được file excel do: ' .$update_export_details_to_excel->getMessage(),
+                        'message' => 'Edit thành công nhưng thông tin không tới được file excel do: ' .$update_export_details_to_excel->body(),
                     ], 500);
                 } 
             } catch (\Exception $e) {
