@@ -461,7 +461,7 @@ class SpectreCrownWarehouseController extends Controller
             try {
                 $update_new_ticket_to_excel = Http::post(config('services.api_service.spectre_crown_warehouse_export_details_to_excel_url'), [
                     'id' => $part_details->id,
-                    'ticket_id' => "NULL",
+                    'ticket_id' => $part_details->ticket_id,
                     'user_owner' => $part_details->user_owner?->fullname ?? '',
                     'ticket_receipt' => $part_details->ticket_receipt ?? '',
                     'part_request' => $part_details->part_request ?? '',
@@ -556,7 +556,7 @@ class SpectreCrownWarehouseController extends Controller
             try {
                 $update_export_details_to_excel = Http::post(config('services.api_service.spectre_crown_warehouse_export_details_to_excel_url'), [
                     'id' => $ticket->id,
-                    'ticket_id' => $ticket->ticket_id ?? '',
+                    'ticket_id' => $ticket->ticket_id,
                     'user_owner' => $ticket->user_owner?->fullname ?? '',
                     'ticket_receipt' => $ticket->ticket_receipt ?? '',
                     'part_request' => $ticket->part_request ?? '',
