@@ -1,4 +1,4 @@
-<div class="common-header-navigation vh-10">
+<div class="common-header-navigation" style="height: 75px">
     <h1>{{ $title }}</h1>
     <ul class="common-header-navigation-item-container">
         {{ $slot }}

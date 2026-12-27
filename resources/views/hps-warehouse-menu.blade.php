@@ -36,14 +36,49 @@
             </li>
         </x-common-header>
 
+        @if (auth()->user()->hasRole('ROLE_SUPER_ADMIN') || auth()->user()->hasRole('ROLE_HPS_WAREHOUSE_ADMIN'))
+            <div class="d-flex justify-content-end m-3">
+                
+                <div
+                    class="bg-white rounded shadow-sm  p-3 overflow-auto ticket-table always-visible"
+                    style="width: 600px; max-width: 100%; max-height: 280px;"
+                >
+                <span>Current Valid PO</span>
+                    <div id="valid-hps-po-table-container">
+                        @include('tables.valid-hps-po-table')
+                    </div>
+                </div>
+            </div>
 
+            <div class="bg-white rounded shadow-sm ticket-table m-3 p-3 overflow-auto ticket-table always-visible" id="overall-all-hps-items-container"  >
+                                
+                <div class="common-table-filter">
+                    <div class="filter-group">
+                        <h2>All HPS Units</h2>
+                        <div class="search-box">
+                            <i class="ti-search"></i>
+                            <input class="ajax-search" type="text" placeholder="Search model">
+                        </div>
+                    </div>
+                </div>
+
+                <div id="overall-all-hps-items-table-container">
+                    @include('tables.overall-all-hps-items-table')
+                    
+                </div>
+                
+
+            </div>
+        @endif
         
-        <div class="container-fluid p-5 " style="flex: 1; height: calc(100vh - 10vh); overflow: hidden;">
+        <div class="container-fluid p-5 " style="flex: 1; height: calc(100vh - 10vh); ">
             <div class="row" style="height: 100%; flex-wrap: nowrap; align-items: center">
                 <div class="col-2 d-flex justify-content-center align-items-center flex-column gap-3">
 
                     @if (auth()->user()->hasRole('ROLE_SUPER_ADMIN') || auth()->user()->hasRole('ROLE_HPS_WAREHOUSE_ADMIN'))
                         <button type="button" class="js-input-required-btn" data-target="import-hps-warehouse-item-form"><i class="ti-plus"></i> Nhập kho</button>
+                        <button type="button" class="js-input-required-btn" data-target="add-hps-purchase-order"><i class="ti-money"></i> Thêm PO</button>
+
                     @endif
 
                     <button class="btn btn-primary table-btn w-100 position-relative" id="show-all-items-btn" data-target = "all-hps-items-container">
@@ -302,6 +337,120 @@
 
     </x-common-ticket-form>
 
+    <x-common-ticket-form title="Thêm PO" id="add-hps-purchase-order" action1="/add-hps-purchase-order">
+        @method('POST')
+        <label>T1</label>
+        <select name="t1" class="ticket-form-body-input" required>
+            <option value="1">FPT</option>  
+            <option value="2">DGW</option>
 
+        </select>
+
+        <label>PO Number</label>
+        <input type="number"
+            name="po_number"
+            class="ticket-form-body-input"
+            required>
+
+        <label>Tổng giá trị PO</label>
+        <input type="text"
+            name="total_money"
+            class="form-control currency-input"
+            required>
+
+        <label>Start Date</label>
+        <input type="date"
+            name="start_date"
+            class="ticket-form-body-input"
+            required>
+        
+        <label>End Date</label>
+        <input type="date"
+            name="end_date"
+            class="ticket-form-body-input"
+            required>
+
+        <label>Attach File (Đính kèm duy nhất 1 file)</label>
+        <div class="upload-group ">
+            <input class="ticket-form-body-input file-input" type="file" name="attachments[]" multiple required>
+            <ul class="file-list"></ul>
+        </div>
+
+        <x-slot:footer>
+            <button class="ticket-form-body-input" type="submit">Thêm PO</button> 
+        </x-slot:footer>
+
+    </x-common-ticket-form>
+
+    <x-common-ticket-form title="Edit PO" id="edit-hps-purchase-order" action1="">
+        @method('PATCH')
+        <label>T1</label>
+        <select name="t1" class="ticket-form-body-input" id="edit-t1" required>
+            <option value="1">FPT</option>  
+            <option value="2">DGW</option>
+
+        </select>
+
+        <label>PO Number</label>
+        <input type="number"
+            name="po_number"
+            class="ticket-form-body-input"
+            id="edit-po-number"
+            required>
+
+        <label>Tổng giá trị PO</label>
+        <input type="text"
+            name="total_money"
+            class="form-control currency-input"
+            id="edit-total-money"
+            required>
+
+        <label>Số tiền còn lại</label>
+        <input type="text"
+            name="remained_money"
+            class="form-control currency-input"
+            id="edit-remained-money"
+            required>
+
+        <label>Start Date</label>
+        <input type="date"
+            name="start_date"
+            class="ticket-form-body-input"
+            id="edit-start-date"
+            required>
+        
+        <label>End Date</label>
+        <input type="date"
+            name="end_date"
+            class="ticket-form-body-input"
+            id="edit-end-date"
+            required>
+
+        <label>Status</label>
+        <select name="status" class="ticket-form-body-input" id="edit-status" required>
+            <option value="1">Valid</option>  
+            <option value="2">Invalid</option>
+
+        </select>
+
+        <label><b>Attachments</b></label>
+        <x-common-attachments-table>
+            <tbody id="edit-attachments-tbody"></tbody>
+        </x-common-attachments-table>
+                
+        <small class="text-muted">Tích vào ô "Xóa" nếu muốn gỡ bỏ file đính kèm trước đó.</small>
+       
+
+        <label>Attach File (Đính kèm duy nhất 1 file)</label>
+        <div class="upload-group ">
+            <input class="ticket-form-body-input file-input" type="file" name="attachments[]" multiple id="edit-attachments">
+            <ul class="file-list"></ul>
+        </div>
+
+        <x-slot:footer>
+            <button class="ticket-form-body-input" type="submit">Edit PO</button> 
+        </x-slot:footer>
+
+    </x-common-ticket-form>
     </body>
 </html>

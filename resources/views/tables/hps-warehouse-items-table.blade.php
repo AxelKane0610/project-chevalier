@@ -4,7 +4,7 @@
 </div>
 
 <div class="common-table-container">
-    <table id="hps-warehouse-items-table" class="table table-bordered table-responsive table-hover align-middle caption-top" width="100%" >
+    <table id="hps-warehouse-items-table" class="table table-bordered table-responsive table-hover align-middle caption-top overflow-auto" >
         
         <thead class="table-light text-center col-small">
             <tr>

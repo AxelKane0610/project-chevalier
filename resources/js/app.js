@@ -647,16 +647,26 @@ document.addEventListener('DOMContentLoaded', function () {
 
 
 document.addEventListener('input', function (e) {
-    // Kiểm tra nếu ô đang nhập có class là 'currency-input'
-    if (e.target.classList.contains('currency-input')) {
-        let input = e.target;
-        let rawValue = input.value.replace(/\D/g, ''); // Chỉ giữ lại số
-        
-        if (rawValue) {
-            input.value = new Intl.NumberFormat('vi-VN').format(rawValue);
-        } else {
-            input.value = '';
-        }
+    if (!e.target.classList.contains('currency-input')) return;
+
+    const input = e.target;
+    const raw = input.value.trim();
+
+    // Cho phép giữ dấu '-' khi đang bắt đầu nhập số âm
+    if (raw === '-') {
+        input.value = '-';
+        return;
     }
+
+    const isNegative = raw.startsWith('-');
+    const digits = raw.replace(/\D/g, '');
+
+    if (!digits) {
+        input.value = '';
+        return;
+    }
+
+    const formatted = new Intl.NumberFormat('vi-VN').format(Number(digits));
+    input.value = isNegative ? '-' + formatted : formatted;
 });
 

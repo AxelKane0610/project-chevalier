@@ -264,6 +264,11 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/hps-warehouse-menu/filter-all-hps-items', [HPSWarehouseController::class, 'Filter_All_HPS_Items'])->name('filter-all-hps-items');
         Route::get('/hps-warehouse-menu/filter-pending-hps-items', [HPSWarehouseController::class, 'Filter_Pending_HPS_Items'])->name('filter-pending-hps-items');
 
+        Route::post('/add-hps-purchase-order', [HPSWarehouseController::class, 'Add_HPS_Purchase_Order']);
+        Route::patch('/edit-hps-purchase-order/{id}', [HPSWarehouseController::class, 'Edit_HPS_Purchase_Order'])->name('edit-hps-purchase-order');
+
+        Route::get('/hps-warehouse-menu/filter-overall-hps-items', [HPSWarehouseController::class, 'Filter_Overall_HPS_Items']);
+
 
         
     });
